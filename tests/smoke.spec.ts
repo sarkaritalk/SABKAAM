@@ -196,3 +196,37 @@ test.describe('SABKAAM desktop and mobile smoke tests', () => {
   })
 
 })
+
+
+test.describe('SABKAAM India-wide rental preview', () => {
+  test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
+    await page.goto('/rentals')
+    await expect(page.getByRole('heading', { name: /Find a place/ })).toBeVisible()
+    const state = page.getByLabel(/State \/ UT/)
+    await expect(state.locator('option')).toHaveCount(37)
+    await state.selectOption('Jharkhand')
+    const district = page.getByLabel('District')
+    await expect(district.locator('option')).toHaveCount(25)
+    await expect(district.locator('option', { hasText: 'Dhanbad' })).toHaveCount(1)
+  })
+
+  test('rental search filters sample properties by district, type and budget', async ({ page }) => {
+    await page.goto('/rentals')
+    await page.getByLabel(/State \/ UT/).selectOption('Jharkhand')
+    await page.getByLabel('District').selectOption('Dhanbad')
+    await page.getByRole('button', { name: 'Room', exact: true }).click()
+    await expect(page.getByText('Bright private room near City Centre')).toBeVisible()
+    await page.getByLabel('Max rent').selectOption('5000')
+    await expect(page.getByText('Bright private room near City Centre')).toHaveCount(0)
+    await expect(page.getByText(/No matching homes in this sample/)).toBeVisible()
+  })
+
+  test('rental preview fits a mobile viewport and role dashboards switch', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/rentals')
+    await page.getByRole('button', { name: /Owner/ }).last().click()
+    await expect(page.getByRole('heading', { name: /Your owner dashboard/ })).toBeVisible()
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(width).toBeLessThanOrEqual(390)
+  })
+})
