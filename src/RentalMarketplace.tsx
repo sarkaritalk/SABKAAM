@@ -3,7 +3,6 @@ import { stateNames, getDistrictOptions, type StateName } from './locations'
 import AuthPanel from './AuthPanel'
 import type { AuthSession } from './lib/backend'
 import type { Language } from './i18n'
-import { Localized } from './i18n'
 import './rental-marketplace.css'
 
 type Deal = 'Rent' | 'Buy' | 'Both'
