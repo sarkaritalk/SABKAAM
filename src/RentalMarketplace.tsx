@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { stateNames, getDistrictOptions, type StateName } from './locations'
 import AuthPanel from './AuthPanel'
 import type { AuthSession } from './lib/backend'
@@ -41,7 +41,7 @@ export default function RentalMarketplace(){
  const changeLanguage=(next:Language)=>{setLanguage(next);localStorage.setItem('rentsaathi-language',next)}
  const chooseRole=(next:'customer'|'seller')=>{setRole(next);localStorage.setItem('rentsaathi-role',next);setShowRolePicker(false)}
 
-  useState(() => { if (showIntro) window.setTimeout(() => { localStorage.setItem('rentsaathi-intro-seen','yes'); setShowIntro(false) }, 1450); return null })
+ useEffect(()=>{if(!showIntro)return;const timer=window.setTimeout(()=>{localStorage.setItem('rentsaathi-intro-seen','yes');setShowIntro(false)},1450);return()=>window.clearTimeout(timer)},[showIntro])
  const [deal,setDeal]=useState('All')
  const [category,setCategory]=useState('All categories')
  const [subcat,setSubcat]=useState('All items')
@@ -85,7 +85,7 @@ export default function RentalMarketplace(){
        <option disabled value="as">অসমীয়া · Assamese</option><option disabled value="bn">বাংলা · Bengali</option><option disabled value="brx">बड़ो · Bodo</option><option disabled value="doi">डोगरी · Dogri</option><option disabled value="gu">ગુજરાતી · Gujarati</option><option disabled value="kn">ಕನ್ನಡ · Kannada</option><option disabled value="ks">कॉशुर · Kashmiri</option><option disabled value="kok">कोंकणी · Konkani</option><option disabled value="mai">मैथिली · Maithili</option><option disabled value="ml">മലയാളം · Malayalam</option><option disabled value="mni">মৈতৈলোন্ · Manipuri</option><option disabled value="mr">मराठी · Marathi</option><option disabled value="ne">नेपाली · Nepali</option><option disabled value="or">ଓଡ଼ିଆ · Odia</option><option disabled value="pa">ਪੰਜਾਬੀ · Punjabi</option><option disabled value="sa">संस्कृतम् · Sanskrit</option><option disabled value="sat">संताली · Santali</option><option disabled value="sd">सिंधी · Sindhi</option><option disabled value="ta">தமிழ் · Tamil</option><option disabled value="te">తెలుగు · Telugu</option><option disabled value="ur">اردو · Urdu</option>
       </optgroup>
     </select></label>
-    <span className="rent-india">🇮🇳 India-wide</span><button className="rent-post" onClick={()=>setShowPost(true)}>＋ सामान लिस्ट करें</button>
+    <span className="rent-india">{role==='customer'?'ग्राहक':'विक्रेता'} · 🇮🇳 India-wide</span><button className="rent-post" onClick={()=>setShowPost(true)}>＋ सामान लिस्ट करें</button>
    </div>
   </header>
   <main className="rent-main">
