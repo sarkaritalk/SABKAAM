@@ -477,3 +477,87 @@
     transform:translateY(-5px) scale(1.05)!important;
   }
 }
+
+
+/* Hard reset: active feedback belongs to icon spans only; dock geometry never animates */
+@media(max-width:560px){
+  .rs-bottom-nav{
+    height:88px!important;min-height:88px!important;
+    grid-template-rows:1fr!important;
+    align-items:center!important;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  .rs-bottom-nav button,
+  .rs-bottom-nav button.active,
+  .rs-bottom-nav button:active,
+  .rs-bottom-nav button:focus,
+  .rs-bottom-nav button:focus-visible,
+  .rs-bottom-nav button.active:active{
+    position:relative!important;
+    inset:auto!important;
+    width:auto!important;height:60px!important;min-height:60px!important;
+    margin:0!important;padding:0!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:4px!important;
+    background:transparent!important;background-color:transparent!important;
+    color:#68766f!important;box-shadow:none!important;border:0!important;
+    border-radius:0!important;outline:0!important;
+    transform:none!important;animation:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  .rs-bottom-nav button::before,
+  .rs-bottom-nav button::after{content:none!important;display:none!important}
+  .rs-bottom-nav button span{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    display:grid!important;place-items:center!important;
+    border-radius:50%!important;border:1px solid transparent!important;
+    background:transparent!important;box-shadow:none!important;
+    color:#68766f!important;
+    transform:none!important;animation:none!important;
+    transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
+  }
+  .rs-bottom-nav button.active span,
+  .rs-bottom-nav button:active span{
+    background:#efe6c9!important;border-color:#e6d8ad!important;
+    color:#174b3d!important;box-shadow:0 2px 7px rgba(129,103,39,.12)!important;
+    transform:none!important;animation:none!important;
+  }
+  .rs-bottom-nav button small{color:inherit!important}
+  /* Favorite is removed from grid sizing: only its heart medallion bounces */
+  .rs-bottom-nav button:nth-child(3){
+    position:absolute!important;left:50%!important;top:-24px!important;
+    inset-inline:auto!important;bottom:auto!important;
+    width:76px!important;height:82px!important;min-height:0!important;
+    margin:0!important;padding:0!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:2px!important;transform:translateX(-50%)!important;
+    background:transparent!important;box-shadow:none!important;
+    border:0!important;animation:none!important;
+  }
+  .rs-bottom-nav button:nth-child(3) span{
+    width:62px!important;height:62px!important;min-width:62px!important;
+    border:3px solid #fff!important;border-radius:50%!important;
+    display:grid!important;place-items:center!important;
+    background:linear-gradient(145deg,#195642,#103c31)!important;
+    color:#fff!important;font-size:31px!important;
+    box-shadow:0 6px 15px rgba(13,56,47,.2)!important;
+    transform-origin:center!important;
+    animation:none!important;
+  }
+  .rs-bottom-nav button:nth-child(3).active span,
+  .rs-bottom-nav button:nth-child(3) span.has-saved{
+    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
+    color:#e73555!important;
+    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
+  }
+  .rs-bottom-nav button:nth-child(3):active span{
+    transform:scale(1.04)!important;
+  }
+  .rs-bottom-nav button:nth-child(3) small{
+    display:block!important;margin:0!important;line-height:1.1!important;
+  }
+}
