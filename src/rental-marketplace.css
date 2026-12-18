@@ -276,3 +276,12 @@
  .rs-action-row button b{font-size:12px}
  .rs-action-row button small{font-size:8px;line-height:1.25;min-height:20px}
 }
+
+/* Admin-managed RentSaathi photo slots and private admin entry */
+.rs-category-grid button .rs-category-photo{width:100%;height:58px;object-fit:cover;border-radius:9px;display:block}
+.rs-category-grid button:has(.rs-category-photo){gap:7px}
+.rs-category-grid button:has(.rs-category-photo) b{margin-top:1px}
+.rs-category-grid button:has(.rs-category-photo) small{max-height:28px;overflow:hidden}
+.rs-admin-entry{border:0;background:transparent;color:#748278;font:inherit;font-size:10px;cursor:pointer;padding:6px 8px}
+.rs-admin-entry:hover{color:#174638;text-decoration:underline}
+@media(max-width:560px){.rs-category-grid button .rs-category-photo{height:64px}}
