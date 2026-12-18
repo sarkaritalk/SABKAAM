@@ -9,3 +9,34 @@
 .rs-app .rent-brand b{letter-spacing:.2px;font-size:19px}.rs-app .rent-logo{border-radius:50%;background:#d9ad55;color:#1c493d}.rs-hero h1{font-size:clamp(38px,4.6vw,59px)}.rs-home-cats{padding:48px 4% 10px}.rs-section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.rs-section-title h2{font-size:24px;letter-spacing:-.7px;margin:7px 0}.rs-section-title p{font-size:12px;color:#7a8880;margin:0}.rs-mini-note{font-size:10px;color:#8c978f}.rs-category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.rs-category-grid button{min-height:126px;text-align:left;padding:16px 14px;background:#fff;border:1px solid #e8ece5;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;color:#2b4538;transition:.18s}.rs-category-grid button:hover,.rs-category-grid button.active{border-color:#b99a5a;background:#fbf8ef;transform:translateY(-2px)}.rs-category-grid button>span{font-size:26px}.rs-category-grid button b{font-size:12px;line-height:1.4}.rs-category-grid button small{font-size:9px;line-height:1.5;color:#89948d}.rs-search{margin-top:22px}.rs-deal-tabs{display:flex;gap:7px;margin-top:17px;flex-wrap:wrap}.rs-deal-tabs button{border:1px solid #e5eae4;background:#fff;border-radius:30px;padding:9px 16px;font-size:11px;color:#68786e;cursor:pointer}.rs-deal-tabs button.active{background:#1d493e;color:white;border-color:#1d493e}.rs-search .rent-search-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rs-search .rent-search-input{grid-column:span 2}.rs-search .rent-search-grid>button{min-height:48px}.rs-seller{background:#f1f5ed;border-color:#e0e8dc}.rs-seller h2{max-width:620px;line-height:1.3}.rs-post-modal{max-height:90vh;overflow:auto}.rs-post-modal .rent-post{margin-top:10px}.rs-upload-help{display:block;color:#8a958d;font-size:9px;line-height:1.6;margin-top:8px}.rs-media-count{font-size:10px;color:#6f8174;background:#f2f6f0;border-radius:8px;padding:10px;margin:8px 0}.rs-app .rent-demo-note{line-height:1.7}
 @media(max-width:850px){.rs-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rs-search .rent-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rs-app .rent-brand b{font-size:16px}.rs-home-cats{padding:35px 0 5px}.rs-section-title h2{font-size:20px}.rs-mini-note{display:none}.rs-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rs-category-grid button{min-height:116px;padding:13px 11px}.rs-category-grid button b{font-size:11px}.rs-search .rent-search-grid{grid-template-columns:1fr 1fr}.rs-search .rent-search-input{grid-column:span 2}.rs-search .rent-search-grid>button{grid-column:span 2}.rs-deal-tabs button{flex:1;padding:9px 8px;font-size:10px}.rs-seller{gap:15px}.rs-seller>.rent-post{width:100%}}
+
+
+/* Match the established SABKAAM deep-blue hover/touch interaction on RentSaathi categories. */
+.rs-category-grid button:hover,
+.rs-category-grid button:focus-visible,
+.rs-category-grid button:active,
+.rs-category-grid button.active {
+  background: #102f68;
+  border-color: #102f68;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(16, 47, 104, .18);
+  outline: none;
+}
+.rs-category-grid button:hover small,
+.rs-category-grid button:focus-visible small,
+.rs-category-grid button:active small,
+.rs-category-grid button.active small {
+  color: #dce7ff;
+}
+.rs-category-grid button:focus-visible {
+  outline: 3px solid rgba(16, 47, 104, .24);
+  outline-offset: 2px;
+}
+@media (hover: none) {
+  .rs-category-grid button:active {
+    background: #102f68;
+    border-color: #102f68;
+    color: #fff;
+  }
+}
