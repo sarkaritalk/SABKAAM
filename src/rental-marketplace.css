@@ -414,3 +414,66 @@
     transform:translateY(-5px) scale(1.05)!important;
   }
 }
+
+
+/* Final mobile dock interaction fix: never paint or animate the dock cells */
+@media(max-width:560px){
+  .rs-bottom-nav button,
+  .rs-bottom-nav button.active,
+  .rs-bottom-nav button:focus,
+  .rs-bottom-nav button:focus-visible,
+  .rs-bottom-nav button:active,
+  .rs-bottom-nav button.active:active{
+    background:transparent!important;
+    background-color:transparent!important;
+    box-shadow:none!important;
+    outline:none!important;
+    transform:none!important;
+    animation:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+    -webkit-appearance:none!important;
+    appearance:none!important;
+  }
+  .rs-bottom-nav button::before,
+  .rs-bottom-nav button::after{
+    content:none!important;
+    display:none!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .rs-bottom-nav button span{
+    -webkit-tap-highlight-color:transparent!important;
+    transform-origin:center center!important;
+  }
+  .rs-bottom-nav button.active span{
+    background:linear-gradient(145deg,#f7f0d9,#efe3b8)!important;
+    color:#174b3d!important;
+    border-color:#ead9a3!important;
+    box-shadow:0 3px 9px rgba(129,103,39,.12)!important;
+    animation:rsDockBounce .48s cubic-bezier(.2,.8,.25,1)!important;
+  }
+  .rs-bottom-nav button:active span{
+    background:#f2e8c9!important;
+    color:#174b3d!important;
+    transform:scale(.9)!important;
+  }
+  .rs-bottom-nav button:nth-child(3){
+    animation:none!important;
+    transform:none!important;
+  }
+  .rs-bottom-nav button:nth-child(3) span{
+    animation:none!important;
+    will-change:transform;
+  }
+  .rs-bottom-nav button:nth-child(3).active span,
+  .rs-bottom-nav button:nth-child(3) span.has-saved{
+    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
+    color:#e73555!important;
+    border-color:#fff!important;
+    box-shadow:0 6px 15px rgba(237,54,87,.17)!important;
+    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
+  }
+  .rs-bottom-nav button:nth-child(3):active span{
+    transform:translateY(-5px) scale(1.05)!important;
+  }
+}
