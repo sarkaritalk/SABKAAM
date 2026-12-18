@@ -66,7 +66,7 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
           <label>पासवर्ड<input required type="password" minLength={8} value={password} onChange={event => setPassword(event.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} /></label>
           {error && <p className="auth-error" role="alert">{error}</p>}
           {message && <p className="auth-message" role="status">{message}</p>}
-          <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'कृपया प्रतीक्षा करें...' : mode === 'signin' ? 'लॉगिन करें' : 'खाता बनाएँ'}</button>
+          <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'कृपया प्रतीक्षा करें...' : adminMode || mode === 'signin' ? 'लॉगिन करें' : 'खाता बनाएँ'}</button>
         </form>
         {!adminMode && <button className="auth-switch" type="button" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); setError('') }}>{mode === 'signin' ? 'नया खाता बनाएँ' : 'पहले से खाता है? लॉगिन करें'}</button>}
       </section>
