@@ -91,22 +91,6 @@
 .rs-saved-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid #e5ebe4;border-radius:11px;background:#fff;color:#284536;cursor:pointer}
 .rs-saved-list button span{font-size:11px;color:#7b8b80}
 
-.rs-topbar{
-    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
-    justify-content:space-between!important;gap:6px!important;
-    min-height:58px!important;height:58px!important;padding:7px 9px!important;
-  }
-  .rs-topbar .rent-brand{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;white-space:nowrap}
-  .rs-topbar .rent-logo{width:29px;height:29px;flex:0 0 29px}
-  .rs-topbar .rent-brand b{font-size:13px!important;line-height:1.1;display:block}
-  .rs-topbar .rent-brand small{display:none}
-  .rs-topbar nav{display:none!important}
-  .rs-top-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0;gap:4px!important;align-items:center}
-  .rs-login{padding:7px 8px!important;font-size:9px!important;max-width:54px!important;min-width:48px}
-  .rs-language{width:82px!important;min-width:82px!important;max-width:82px!important;min-height:33px!important;padding:0 5px!important;gap:2px!important}
-  .rs-language>span{font-size:12px}
-  .rs-language select{width:61px!important;max-width:61px!important;font-size:9px!important;padding:7px 13px 7px 1px!important;background-size:10px 10px!important}
-  .rs-topbar .rent-post{padding:8px 7px!important;font-size:8px!important;white-space:nowrap;min-width:0
 
 .rs-favorite{
   width:34px;height:34px;min-width:34px;padding:0!important;border:0!important;
