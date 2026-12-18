@@ -35,7 +35,7 @@ const money=(n:number)=>'₹'+n.toLocaleString('en-IN')
 const categoryImageSlot=(name:string)=>name.includes('घर और रहने')||name.includes('कमर्शियल')?'property':name.includes('वाहन')?'vehicle':name.includes('फर्नीचर')||name.includes('घरेलू सामान')?'furniture':name.includes('मशीन')||name.includes('औजार')?'equipment':name.includes('दुकान')||name.includes('बिजनेस')||name.includes('कार्ट')?'shop':''
 export default function RentalMarketplace(){
  const [language,setLanguage]=useState<Language>(()=>{const saved=localStorage.getItem('rentsaathi-language');return saved==='en'||saved==='hinglish'?saved:'hi'})
- const [showAuth,setShowAuth]=useState(false)
+ const [showAuth,setShowAuth]=useState(()=>window.location.hash.includes('type=recovery'))
  const [showIntro,setShowIntro]=useState(()=>localStorage.getItem('rentsaathi-intro-seen')!=='yes')
  const [role,setRole]=useState<'customer'|'seller'>(()=>(localStorage.getItem('rentsaathi-role') as 'customer'|'seller')||'customer')
  const [showRolePicker,setShowRolePicker]=useState(()=>!localStorage.getItem('rentsaathi-role'))
