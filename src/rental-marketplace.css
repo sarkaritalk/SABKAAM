@@ -391,3 +391,95 @@
     padding:14px 0 16px;
   }
 }
+
+/* Final header fit + hero-integrated search interaction. */
+.rs-app .rs-topbar{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  padding-left:clamp(14px,3.2vw,52px)!important;
+  padding-right:clamp(14px,3.2vw,52px)!important;
+  gap:clamp(8px,1.2vw,18px)!important;
+  box-sizing:border-box!important;
+}
+.rs-app .rs-topbar .rent-brand{flex:0 1 auto;min-width:0;white-space:nowrap}
+.rs-app .rs-topbar nav{flex:0 1 auto;min-width:0;gap:clamp(2px,.45vw,8px)}
+.rs-app .rs-topbar nav button{padding:10px clamp(7px,.8vw,14px);white-space:nowrap}
+.rs-app .rs-top-actions{flex:0 1 auto;min-width:0;gap:clamp(5px,.65vw,10px)}
+.rs-app .rs-topbar .rent-india{white-space:nowrap;font-size:clamp(9px,.75vw,12px)}
+.rs-app .rs-topbar .rent-post{white-space:nowrap;padding:11px clamp(9px,1.1vw,17px)}
+.rs-app .rs-hero-premium{isolation:isolate}
+.rs-app .rs-hero-premium .rs-quick-search{
+  position:absolute!important;
+  z-index:4!important;
+  top:clamp(14px,2.2vw,30px)!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 clamp(16px,5vw,76px)!important;
+}
+.rs-app .rs-hero-premium .rs-quick-search form{
+  width:min(100%,880px);
+  min-height:clamp(48px,4.4vw,62px);
+  margin:0 auto;
+  padding:6px 7px 6px 19px;
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:16px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 12px 36px rgba(5,24,17,.22);
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.rs-app .rs-hero-premium .rs-quick-search form:focus-within{
+  border-color:#e9c879;
+  box-shadow:0 0 0 4px rgba(233,200,121,.30),0 16px 42px rgba(5,24,17,.28);
+  transform:translateY(-1px);
+}
+.rs-app .rs-hero-premium .rs-quick-search input{min-height:38px;cursor:text}
+.rs-app .rs-hero-premium .rs-quick-search input:focus{outline:none}
+.rs-app .rs-hero-premium .rs-quick-search form>button{
+  min-height:42px;
+  transition:background .18s,transform .18s,box-shadow .18s;
+}
+.rs-app .rs-hero-premium .rs-quick-search form>button:hover,
+.rs-app .rs-hero-premium .rs-quick-search form>button:focus-visible{
+  background:#0e3527;
+  box-shadow:0 5px 14px rgba(10,48,32,.25);
+  transform:translateY(-1px);
+  outline:3px solid rgba(233,200,121,.45);
+  outline-offset:2px;
+}
+.rs-app .rs-hero-premium .rs-quick-search form>button:active{transform:scale(.97)}
+.rs-app .rs-hero-premium .rs-hero-copy{
+  top:56%;
+  transform:translateY(-42%);
+}
+@media(max-width:850px){
+  .rs-app .rs-topbar{gap:6px!important;padding-left:12px!important;padding-right:12px!important}
+  .rs-app .rs-topbar .rent-brand b{font-size:15px}
+  .rs-app .rs-topbar nav button{font-size:10px;padding:8px 6px}
+  .rs-app .rs-top-actions{gap:5px}
+  .rs-app .rs-topbar .rent-india{display:none}
+}
+@media(max-width:560px){
+  .rs-app .rs-topbar{margin-left:calc(50% - 50vw)!important}
+  .rs-app .rs-hero-premium .rs-quick-search{
+    top:10px!important;
+    padding:0 12px!important;
+  }
+  .rs-app .rs-hero-premium .rs-quick-search form{
+    min-height:43px;
+    padding:4px 5px 4px 11px;
+    gap:5px;
+    border-radius:11px;
+  }
+  .rs-app .rs-hero-premium .rs-quick-search form>span{font-size:21px}
+  .rs-app .rs-hero-premium .rs-quick-search input{font-size:10px;min-height:32px}
+  .rs-app .rs-hero-premium .rs-quick-search form>button{min-height:34px;padding:8px 10px;font-size:9px}
+  .rs-app .rs-hero-premium .rs-hero-copy{top:auto;bottom:0;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .rs-app .rs-hero-premium .rs-quick-search form,
+  .rs-app .rs-hero-premium .rs-quick-search form>button{transition:none}
+}
