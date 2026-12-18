@@ -1,7 +1,7 @@
 -- RentSaathi-only foundation for the isolated RentSaathi Supabase project.
 -- Additive and independent from the existing SABKAAM Jobs schema.
 
-create table if not exists public.profiles (
+create table if not exists public.rentsaathi_profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'candidate' check (role in ('candidate','employer','moderator','admin')),
   full_name text,
@@ -16,28 +16,28 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
-alter table public.profiles enable row level security;
-revoke all on public.profiles from anon, public;
-revoke insert, update on public.profiles from authenticated;
-drop policy if exists "Users can read their own RentSaathi profile" on public.profiles;
+alter table public.rentsaathi_profiles enable row level security;
+revoke all on public.rentsaathi_profiles from anon, public;
+revoke insert, update on public.rentsaathi_profiles from authenticated;
+drop policy if exists "Users can read their own RentSaathi profile" on public.rentsaathi_profiles;
 create policy "Users can read their own RentSaathi profile"
-  on public.profiles for select to authenticated
+  on public.rentsaathi_profiles for select to authenticated
   using (id = (select auth.uid()));
-drop policy if exists "Users can create their own RentSaathi profile" on public.profiles;
+drop policy if exists "Users can create their own RentSaathi profile" on public.rentsaathi_profiles;
 create policy "Users can create their own RentSaathi profile"
-  on public.profiles for insert to authenticated
+  on public.rentsaathi_profiles for insert to authenticated
   with check (id = (select auth.uid()));
-drop policy if exists "Users can update their own RentSaathi profile" on public.profiles;
+drop policy if exists "Users can update their own RentSaathi profile" on public.rentsaathi_profiles;
 create policy "Users can update their own RentSaathi profile"
-  on public.profiles for update to authenticated
+  on public.rentsaathi_profiles for update to authenticated
   using (id = (select auth.uid()))
   with check (id = (select auth.uid()));
 
-grant select on public.profiles to authenticated;
+grant select on public.rentsaathi_profiles to authenticated;
 grant insert (id, full_name, phone, skills, preferred_work_type, district, state_code, state_lgd_code, district_lgd_code, preferred_language, updated_at)
-  on public.profiles to authenticated;
+  on public.rentsaathi_profiles to authenticated;
 grant update (full_name, phone, skills, preferred_work_type, district, state_code, state_lgd_code, district_lgd_code, preferred_language, updated_at)
-  on public.profiles to authenticated;
+  on public.rentsaathi_profiles to authenticated;
 
 create or replace function public.handle_new_rentsaathi_user()
 returns trigger
@@ -52,7 +52,7 @@ begin
     when new.raw_user_meta_data ->> 'account_type' = 'employer' then 'employer'
     else 'candidate'
   end;
-  insert into public.profiles (id, role, full_name)
+  insert into public.rentsaathi_profiles (id, role, full_name)
   values (new.id, requested_role, nullif(new.raw_user_meta_data ->> 'full_name', ''))
   on conflict (id) do nothing;
   return new;
@@ -89,10 +89,10 @@ drop policy if exists "RentSaathi admins manage settings" on public.rentsaathi_s
 create policy "RentSaathi admins manage settings"
   on public.rentsaathi_site_settings for all to authenticated
   using (
-    exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   )
   with check (
-    exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   );
 grant select on public.rentsaathi_site_settings to anon, authenticated;
 grant insert, update, delete on public.rentsaathi_site_settings to authenticated;
@@ -119,7 +119,7 @@ create policy "RentSaathi admins upload media"
   on storage.objects for insert to authenticated
   with check (
     bucket_id = 'rentsaathi-media'
-    and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    and exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   );
 
 drop policy if exists "RentSaathi admins update media" on storage.objects;
@@ -127,11 +127,11 @@ create policy "RentSaathi admins update media"
   on storage.objects for update to authenticated
   using (
     bucket_id = 'rentsaathi-media'
-    and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    and exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   )
   with check (
     bucket_id = 'rentsaathi-media'
-    and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    and exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   );
 
 drop policy if exists "RentSaathi admins delete media" on storage.objects;
@@ -139,5 +139,5 @@ create policy "RentSaathi admins delete media"
   on storage.objects for delete to authenticated
   using (
     bucket_id = 'rentsaathi-media'
-    and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin')
+    and exists (select 1 from public.rentsaathi_profiles p where p.id = (select auth.uid()) and p.role = 'admin')
   );
