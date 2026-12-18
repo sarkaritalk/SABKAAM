@@ -398,3 +398,20 @@ export async function uploadRentSaathiMedia(accessToken: string, file: File, slo
   }
   return `${supabaseUrl}/storage/v1/object/public/rentsaathi-media/${path.split('/').map(encodeURIComponent).join('/')}`
 }
+
+
+export async function requestPasswordReset(email: string) {
+  const redirectTo = window.location.origin + window.location.pathname
+  await request<unknown>(`/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+    method: 'POST',
+    body: { email },
+  })
+}
+
+export async function updatePasswordWithRecoveryToken(accessToken: string, password: string) {
+  await request<{ id: string }>('/auth/v1/user', {
+    method: 'PUT',
+    accessToken,
+    body: { password },
+  })
+}
