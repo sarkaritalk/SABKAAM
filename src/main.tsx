@@ -8,7 +8,7 @@ async function startApp() {
 
   if (isRentalsPage) {
     const { default: RentalMarketplace } = await import('./RentalMarketplace')
-    document.title = 'RentSaathi — Find your next home'
+    document.title = 'RentSaathi — Buy, Sell & Rent Marketplace'
     root.render(
       <React.StrictMode>
         <RentalMarketplace />
