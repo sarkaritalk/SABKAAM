@@ -319,3 +319,98 @@
   .rent-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   .rent-footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* RentSaathi premium mobile dock — brand-matched icon-only active states */
+@keyframes rsDockBounce {
+  0%{transform:translateY(0) scale(1)}
+  28%{transform:translateY(-10px) scale(1.06)}
+  52%{transform:translateY(1px) scale(.96)}
+  74%{transform:translateY(-4px) scale(1.02)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes rsDockHeart {
+  0%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(-11px) scale(1.12)}
+  55%{transform:translateY(1px) scale(.94)}
+  78%{transform:translateY(-4px) scale(1.04)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:560px){
+  .rs-bottom-nav{
+    background:#fff!important;opacity:1!important;
+    border:0!important;border-top:1px solid #e7ece8!important;
+    border-radius:22px 22px 0 0!important;
+    box-shadow:0 -8px 24px rgba(18,35,28,.12)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    overflow:visible!important;isolation:isolate!important;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  }
+  /* Small dock notch only; no oversized white circle around the heart */
+  .rs-bottom-nav::before{
+    content:""!important;position:absolute!important;z-index:-1!important;
+    width:74px!important;height:28px!important;left:50%!important;top:-17px!important;
+    transform:translateX(-50%)!important;
+    background:#fff!important;border-radius:42px 42px 0 0!important;
+    box-shadow:none!important;
+  }
+  .rs-bottom-nav button,
+  .rs-bottom-nav button.active,
+  .rs-bottom-nav button:active,
+  .rs-bottom-nav button.active:active{
+    background:transparent!important;box-shadow:none!important;
+    border:0!important;border-radius:0!important;
+    color:#68766f!important;transform:none!important;
+    min-height:60px!important;padding:3px 0!important;margin:0!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;gap:4px!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  .rs-bottom-nav button span{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    border-radius:50%!important;display:grid!important;place-items:center!important;
+    background:transparent!important;border:1px solid transparent!important;
+    box-shadow:none!important;color:#66766e!important;
+    font-size:24px!important;line-height:1!important;
+    transition:background .2s ease,color .2s ease,transform .24s cubic-bezier(.2,.8,.2,1),border-color .2s ease!important;
+  }
+  .rs-bottom-nav button.active{color:#174b3d!important}
+  .rs-bottom-nav button.active span{
+    background:linear-gradient(145deg,#f7f0d9,#efe3b8)!important;
+    border-color:#ead9a3!important;color:#174b3d!important;
+    box-shadow:0 3px 9px rgba(129,103,39,.12)!important;
+    animation:rsDockBounce .48s cubic-bezier(.2,.8,.25,1)!important;
+  }
+  .rs-bottom-nav button:active span{
+    background:#f2e8c9!important;color:#174b3d!important;
+    transform:scale(.9)!important;
+  }
+  .rs-bottom-nav button small{
+    display:block!important;color:inherit!important;font-size:9px!important;
+    line-height:1.1!important;font-weight:700!important;
+  }
+  /* Floating favorite: one green circle, no oversized outer white bubble */
+  .rs-bottom-nav button:nth-child(3){
+    position:relative!important;z-index:3!important;
+    min-height:78px!important;margin-top:-27px!important;
+    justify-content:flex-end!important;padding-bottom:2px!important;
+  }
+  .rs-bottom-nav button:nth-child(3) span{
+    width:62px!important;height:62px!important;min-width:62px!important;
+    border:3px solid #fff!important;border-radius:50%!important;
+    background:linear-gradient(145deg,#195642,#103c31)!important;
+    color:#fff!important;font-size:31px!important;
+    box-shadow:0 6px 15px rgba(13,56,47,.2)!important;
+    animation:none!important;
+  }
+  .rs-bottom-nav button:nth-child(3).active span,
+  .rs-bottom-nav button:nth-child(3) span.has-saved{
+    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
+    border-color:#fff!important;color:#e73555!important;
+    box-shadow:0 6px 15px rgba(237,54,87,.17)!important;
+    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
+  }
+  .rs-bottom-nav button:nth-child(3):active span{
+    transform:translateY(-5px) scale(1.05)!important;
+  }
+}
