@@ -40,3 +40,18 @@
     color: #fff;
   }
 }
+
+
+/* Familiar SABKAAM-style marketplace header controls */
+.rs-topbar{min-height:78px;height:auto;flex-wrap:wrap}
+.rs-topbar nav button{border-radius:12px;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.rs-topbar nav button:hover,.rs-topbar nav button:focus-visible{background:#102f68;color:#fff;transform:translateY(-1px);outline:none}
+.rs-top-actions{gap:10px}
+.rs-login{border:1px solid #dfe6df;background:#fff;color:#23483b;border-radius:30px;padding:11px 17px;font-size:12px;font-weight:800;cursor:pointer;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.18s}
+.rs-login:hover,.rs-login:focus-visible{background:#102f68;border-color:#102f68;color:#fff;outline:none}
+.rs-language{display:flex;align-items:center;gap:6px;border:1px solid #dfe6df;border-radius:30px;padding:0 10px;color:#23483b;background:#fff;min-height:42px}
+.rs-language select{border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:700;max-width:160px;padding:8px 3px;cursor:pointer}
+.rs-language optgroup{color:#718077;font-weight:700}
+.rs-language option{color:#243c31;background:#fff}
+@media(max-width:850px){.rs-topbar{padding:10px 18px}.rs-top-actions{gap:7px}.rs-language select{max-width:120px}}
+@media(max-width:560px){.rs-topbar{height:auto;min-height:0;padding:10px 12px;gap:8px}.rs-top-actions{width:100%;justify-content:flex-end;gap:6px}.rs-login{padding:9px 12px;font-size:10px}.rs-language{min-height:36px;padding:0 7px}.rs-language select{font-size:10px;max-width:125px}.rs-topbar .rent-post{padding:10px 11px;font-size:9px}}
