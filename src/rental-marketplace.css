@@ -537,3 +537,11 @@
   .rs-app .rs-hero-premium .rs-quick-search input{font-size:9px!important;min-height:28px!important}
   .rs-app .rs-hero-premium .rs-quick-search form>button{min-height:28px!important;padding:6px 8px!important;font-size:8px!important}
 }
+
+/* Fine vertical adjustment requested: nudge the compact search slightly lower. */
+.rs-app .rs-hero-premium .rs-quick-search{
+  top:clamp(32px,4vw,50px)!important;
+}
+@media(max-width:560px){
+  .rs-app .rs-hero-premium .rs-quick-search{top:18px!important}
+}
