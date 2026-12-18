@@ -226,3 +226,53 @@
   nav.rs-bottom-nav>button:nth-child(3).active>span,
   nav.rs-bottom-nav>button:nth-child(3)>span.has-saved{animation:none!important}
 }
+
+/* Premium RentSaathi homepage hero — scoped to the hero only */
+.rs-quick-search{position:relative;z-index:2;margin:18px 0 0;padding:0 4%}
+.rs-quick-search form{display:flex;align-items:center;gap:12px;min-height:64px;padding:7px 8px 7px 22px;background:#fff;border:1px solid #e5eae3;border-radius:17px;box-shadow:0 12px 34px rgba(29,55,40,.09)}
+.rs-quick-search form>span{font-size:27px;line-height:1;color:#8c9a90}
+.rs-quick-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#263b32}
+.rs-quick-search input::placeholder{color:#9aa59d}
+.rs-quick-search form>button{border:0;border-radius:12px;background:#174b37;color:#fff;padding:14px 23px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.rs-quick-search form>button span{color:#e9c879;margin-left:8px}
+.rs-hero-premium{position:relative;isolation:isolate;display:flex;align-items:center;min-height:390px;margin-top:17px;padding:52px 6%;overflow:hidden;background:#183f36;color:#fff}
+.rs-hero-premium .rs-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.rs-hero-premium .rs-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,39,29,.94) 0%,rgba(13,48,36,.84) 37%,rgba(13,48,36,.30) 69%,rgba(13,48,36,.06) 100%)}
+.rs-hero-premium .rs-hero-copy{position:relative;max-width:650px}
+.rs-hero-premium .rent-kicker{color:#f0d18a;letter-spacing:1.7px}
+.rs-hero-premium h1{font-size:clamp(38px,4.7vw,62px);line-height:1.07;letter-spacing:-1.9px;margin:17px 0 13px;color:#fff}
+.rs-hero-premium h1 em{color:#f1d184;font-style:normal}
+.rs-hero-premium .rent-hero-copy>p{max-width:530px;color:#f1f4ef;font-size:14px;line-height:1.75}
+.rs-hero-premium .rent-trust{gap:16px;margin-top:22px;color:#fff;font-size:10px}
+.rs-action-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.rs-action-row button{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px;text-align:left;min-height:78px;padding:13px 18px;border:1px solid #eee3c9;border-radius:15px;background:linear-gradient(135deg,#fffdf7,#fbf3df);color:#234a37;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.rs-action-row button:hover{transform:translateY(-2px);border-color:#d9b65e;box-shadow:0 10px 24px rgba(37,65,43,.09)}
+.rs-action-row button>span{grid-row:1 / span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e8f0e6;font-size:23px}
+.rs-action-row button b{font-size:17px;line-height:1.2}
+.rs-action-row button small{font-size:10px;color:#78877b;margin-top:3px}
+@media(max-width:850px){
+ .rs-quick-search{margin-top:14px;padding:0}
+ .rs-hero-premium{min-height:340px;padding:38px 5%}
+ .rs-hero-premium .rs-hero-shade{background:linear-gradient(90deg,rgba(10,39,29,.92),rgba(13,48,36,.72) 57%,rgba(13,48,36,.18))}
+ .rs-action-row{gap:9px}
+ .rs-action-row button{padding:12px;grid-template-columns:40px 1fr;column-gap:8px}
+ .rs-action-row button>span{width:38px;height:38px}
+}
+@media(max-width:560px){
+ .rs-quick-search{margin-top:12px}
+ .rs-quick-search form{min-height:54px;padding:6px 6px 6px 14px;gap:7px;border-radius:13px}
+ .rs-quick-search form>span{font-size:23px}
+ .rs-quick-search input{font-size:11px}
+ .rs-quick-search form>button{padding:12px 13px;font-size:10px;border-radius:10px;white-space:nowrap}
+ .rs-hero-premium{min-height:350px;margin-top:12px;padding:30px 20px 28px;border-radius:17px;align-items:flex-end}
+ .rs-hero-premium .rs-hero-image{object-position:62% center}
+ .rs-hero-premium .rs-hero-shade{background:linear-gradient(0deg,rgba(8,34,25,.94) 0%,rgba(8,34,25,.82) 48%,rgba(8,34,25,.12) 100%)}
+ .rs-hero-premium h1{font-size:clamp(31px,8.2vw,43px);letter-spacing:-1.2px;line-height:1.08;margin:12px 0}
+ .rs-hero-premium .rent-hero-copy>p{font-size:11px;line-height:1.55;margin:0}
+ .rs-hero-premium .rent-trust{gap:7px 12px;margin-top:14px;font-size:8px}
+ .rs-action-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+ .rs-action-row button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:91px;padding:9px 4px;gap:5px;border-radius:12px}
+ .rs-action-row button>span{width:34px;height:34px;border-radius:10px;font-size:19px}
+ .rs-action-row button b{font-size:12px}
+ .rs-action-row button small{font-size:8px;line-height:1.25;min-height:20px}
+}
