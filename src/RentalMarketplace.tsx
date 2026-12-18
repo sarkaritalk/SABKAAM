@@ -102,7 +102,7 @@ export default function RentalMarketplace(){
   <nav className="rs-bottom-nav" aria-label="मुख्य मोबाइल नेविगेशन">
    <button className={section==='Discover'?'active':''} onClick={()=>{setSection('Discover');document.getElementById('rs-home')?.scrollIntoView({behavior:'smooth'})}}><span>⌂</span><small>होम</small></button>
    <button className={section==='Search'?'active':''} onClick={()=>{setSection('Search');document.getElementById('rs-search')?.scrollIntoView({behavior:'smooth'})}}><span>⌕</span><small>खोजें</small></button>
-   <button className={section==='Saved'?'active':''} onClick={()=>{setSection('Saved');document.getElementById('rs-saved')?.scrollIntoView({behavior:'smooth'})}}><span>♡</span><small>पसंदीदा</small></button>
+   <button className={section==='Saved'?'active':''} onClick={()=>{setSection('Saved');document.getElementById('rs-saved')?.scrollIntoView({behavior:'smooth'})}}><span className={section==='Saved'?'has-saved':''}>{section==='Saved'?'♥':'♡'}</span><small>पसंदीदा</small></button>
    <button className={section==='Dashboard'?'active':''} onClick={()=>{setSection('Dashboard');document.getElementById('rs-account')?.scrollIntoView({behavior:'smooth'})}}><span>♙</span><small>अकाउंट</small></button>
    <button className={section==='Settings'?'active':''} onClick={()=>{setSection('Settings');document.getElementById('rs-settings')?.scrollIntoView({behavior:'smooth'})}}><span>⚙</span><small>सेटिंग</small></button>
   </nav>
