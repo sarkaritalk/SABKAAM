@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import './auth-panel.css'
 import { Localized, type Language } from './i18n'
 import { usePersistentDraft } from './lib/drafts'
@@ -10,10 +10,12 @@ type Props = {
   onSuccess: (session: AuthSession) => void
   defaultAccountType?: 'candidate' | 'employer'
   brandName?: string
+  adminMode?: boolean
 }
 
-export default function AuthPanel({ language, onClose, onSuccess, defaultAccountType = 'candidate', brandName = 'SABKAAM' }: Props) {
+export default function AuthPanel({ language, onClose, onSuccess, defaultAccountType = 'candidate', brandName = 'SABKAAM', adminMode = false }: Props) {
   const [mode, setMode] = usePersistentDraft<'signin' | 'signup'>('sabkaam-auth-mode', 'signin')
+  useEffect(() => { if (adminMode) setMode('signin') }, [adminMode, setMode])
   const [accountType, setAccountType] = usePersistentDraft<'candidate' | 'employer'>('sabkaam-auth-account-type', defaultAccountType)
   const [fullName, setFullName] = usePersistentDraft('sabkaam-auth-full-name', '')
   const [email, setEmail] = usePersistentDraft('sabkaam-auth-email', '')
@@ -50,13 +52,13 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
 
   return <Localized language={language}>
     <div className="auth-overlay" role="presentation" onClick={onClose}>
-      <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={event => event.stopPropagation()}>
+      <section className={`auth-dialog${adminMode ? " auth-dialog-admin" : ""}`} role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={event => event.stopPropagation()}>
         <button className="auth-close" type="button" onClick={onClose} aria-label="बंद करें">×</button>
-        <div className="auth-brand-lockup"><img src={`${import.meta.env.BASE_URL}sabkaam-mark.webp`} alt="" /><span className="section-kicker">{brandName.toUpperCase()} ACCOUNT</span></div>
-        <h2 id="auth-title">{mode === 'signin' ? 'अपने खाते में लॉगिन करें' : `${brandName} पर खाता बनाएँ`}</h2>
-        <p>ईमेल और पासवर्ड से सुरक्षित रूप से प्रवेश करें। ईमेल पुष्टि आपके Supabase Auth सेटअप पर निर्भर करेगी।</p>
+        <div className="auth-brand-lockup"><span className="auth-brand-mark" aria-hidden="true">R</span><span className="section-kicker">{adminMode ? "RENTSAATHI ADMIN" : `${brandName.toUpperCase()} ACCOUNT`}</span></div>
+        <h2 id="auth-title">{adminMode ? 'Admin Login' : mode === 'signin' ? 'अपने खाते में लॉगिन करें' : `${brandName} पर खाता बनाएँ`}</h2>
+        <p>{adminMode ? "केवल अधिकृत RentSaathi Administrator अपने खाते से प्रवेश करें।" : "ईमेल और पासवर्ड से सुरक्षित रूप से प्रवेश करें। ईमेल पुष्टि आपके Supabase Auth सेटअप पर निर्भर करेगी।"}</p>
         <form onSubmit={submit}>
-          {mode === 'signup' && <>
+          {!adminMode && mode === 'signup' && <>
             <label>आपका पूरा नाम<input required value={fullName} onChange={event => setFullName(event.target.value)} autoComplete="name" /></label>
             <label>खाता किसके लिए है?<select value={accountType} onChange={event => setAccountType(event.target.value as 'candidate' | 'employer')}><option value="candidate">काम खोजने वाला</option><option value="employer">नौकरी देने वाला</option></select></label>
           </>}
@@ -66,7 +68,7 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
           {message && <p className="auth-message" role="status">{message}</p>}
           <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'कृपया प्रतीक्षा करें...' : mode === 'signin' ? 'लॉगिन करें' : 'खाता बनाएँ'}</button>
         </form>
-        <button className="auth-switch" type="button" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); setError('') }}>{mode === 'signin' ? 'नया खाता बनाएँ' : 'पहले से खाता है? लॉगिन करें'}</button>
+        {!adminMode && <button className="auth-switch" type="button" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); setError('') }}>{mode === 'signin' ? 'नया खाता बनाएँ' : 'पहले से खाता है? लॉगिन करें'}</button>}
       </section>
     </div>
   </Localized>
