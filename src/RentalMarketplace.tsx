@@ -42,7 +42,6 @@ export default function RentalMarketplace(){
  const chooseRole=(next:'customer'|'seller')=>{setRole(next);localStorage.setItem('rentsaathi-role',next);setShowRolePicker(false)}
 
  useEffect(()=>{if(!showIntro)return;const timer=window.setTimeout(()=>{localStorage.setItem('rentsaathi-intro-seen','yes');setShowIntro(false)},1450);return()=>window.clearTimeout(timer)},[showIntro])
- useEffect(()=>{if(section==='Saved'||section==='Dashboard'||section==='Settings'){window.requestAnimationFrame(()=>{const id=section==='Saved'?'rs-saved':section==='Dashboard'?'rs-account':'rs-settings';document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})})}},[section])
  const [deal,setDeal]=useState('All')
  const [category,setCategory]=useState('All categories')
  const [subcat,setSubcat]=useState('All items')
@@ -54,6 +53,7 @@ export default function RentalMarketplace(){
  const [maxPrice,setMaxPrice]=useState('999999')
  const [query,setQuery]=useState('')
  const [section,setSection]=useState('Discover')
+ useEffect(()=>{if(section==='Saved'||section==='Dashboard'||section==='Settings'){window.requestAnimationFrame(()=>{const id=section==='Saved'?'rs-saved':section==='Dashboard'?'rs-account':'rs-settings';document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})})}},[section])
  const [selected,setSelected]=useState<Listing|null>(null)
  const [notice,setNotice]=useState('')
  const [showPost,setShowPost]=useState(false)
