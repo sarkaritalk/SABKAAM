@@ -343,3 +343,51 @@
     transform:none;
   }
 }
+
+/* Full-bleed hero and top search: extend to both viewport edges, not the content column. */
+.rs-app .rs-quick-search{
+  width:100vw!important;
+  max-width:none!important;
+  margin:18px 0 0 calc(50% - 50vw)!important;
+  padding:0 clamp(14px,4vw,64px)!important;
+}
+.rs-app .rs-quick-search form{
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+}
+.rs-app .rs-hero-premium{
+  width:100vw!important;
+  max-width:none!important;
+  margin:17px 0 0 calc(50% - 50vw)!important;
+  border-radius:0!important;
+  overflow:hidden;
+  position:relative;
+  background:#183f36;
+}
+.rs-app .rs-hero-premium .rs-hero-picture{
+  display:block;
+  width:100%;
+  margin:0;
+}
+.rs-app .rs-hero-premium .rs-hero-image{
+  display:block;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  object-fit:initial!important;
+}
+.rs-app .rs-hero-premium .rs-hero-copy{
+  left:clamp(24px,6vw,110px);
+  right:clamp(24px,6vw,110px);
+  max-width:760px;
+}
+@media(max-width:560px){
+  .rs-app .rs-quick-search{margin-top:12px!important;padding:0 12px!important}
+  .rs-app .rs-hero-premium{margin-top:12px!important}
+  .rs-app .rs-hero-premium .rs-hero-copy{
+    left:18px;
+    right:18px;
+    padding:14px 0 16px;
+  }
+}
