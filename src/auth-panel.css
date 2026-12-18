@@ -8,3 +8,8 @@
 .auth-dialog-admin h2{font-size:23px;margin:8px 0}
 .auth-dialog-admin>p{margin:8px 0 14px}
 @media(max-width:520px){.auth-dialog,.auth-dialog-admin{padding:22px 19px;width:min(100%,420px);max-height:calc(100dvh - 28px)}.auth-brand-mark{width:38px;height:38px;flex-basis:38px}}
+
+.auth-password-field{display:flex;align-items:center;position:relative}
+.auth-password-field input{padding-right:76px!important}
+.auth-password-toggle{position:absolute;right:8px;border:0;background:#eef4ef;color:#245c45;border-radius:7px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}
+.auth-forgot{display:block;margin:10px 0 0 auto;border:0;background:transparent;color:#26704f;font-size:12px;font-weight:750;cursor:pointer;padding:7px 0}
