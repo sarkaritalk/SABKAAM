@@ -103,7 +103,7 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
           {message && <p className="auth-message" role="status">{message}</p>}
           <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'कृपया प्रतीक्षा करें...' : authView === 'forgot' ? 'रीसेट लिंक भेजें' : authView === 'recovery' ? 'नया पासवर्ड सेव करें' : adminMode || mode === 'signin' ? 'लॉगिन करें' : 'खाता बनाएँ'}</button>
         </form>
-        {authView === 'signin' && <button className="auth-forgot" type="button" onClick={() => { setAuthView('forgot'); setMessage(''); setError('') }}>पासवर्ड भूल गए? Forgot Password</button>}
+        {!adminMode && authView === 'signin' && <button className="auth-forgot" type="button" onClick={() => { setAuthView('forgot'); setMessage(''); setError('') }}>पासवर्ड भूल गए? Forgot Password</button>}
         {!adminMode && (authView === 'signin' || authView === 'signup') && <button className="auth-switch" type="button" onClick={() => { const next = mode === 'signin' ? 'signup' : 'signin'; setMode(next); setAuthView(next); setMessage(''); setError('') }}>{mode === 'signin' ? 'नया खाता बनाएँ' : 'पहले से खाता है? लॉगिन करें'}</button>}
         {(authView === 'forgot' || authView === 'recovery') && <button className="auth-switch" type="button" onClick={() => { setAuthView('signin'); setMode('signin'); setMessage(''); setError('') }}>लॉगिन पर वापस जाएँ</button>}
       </section>
