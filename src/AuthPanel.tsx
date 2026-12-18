@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import './auth-panel.css'
 import { Localized, type Language } from './i18n'
 import { usePersistentDraft } from './lib/drafts'
-import { requestPasswordReset, updatePasswordWithRecoveryToken, saveAuthSession, signInWithEmail, signUpWithEmail, type AuthSession } from './lib/backend'
+import { requestPasswordReset, updatePasswordWithRecoveryToken, authenticateRentSaathiAdmin, saveAuthSession, signInWithEmail, signUpWithEmail, type AuthSession } from './lib/backend'
 
 type Props = {
   language: Language
@@ -22,6 +22,8 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
   const [accountType, setAccountType] = usePersistentDraft<'candidate' | 'employer'>('sabkaam-auth-account-type', defaultAccountType)
   const [fullName, setFullName] = usePersistentDraft('sabkaam-auth-full-name', '')
   const [email, setEmail] = usePersistentDraft('sabkaam-auth-email', '')
+  const [adminId, setAdminId] = useState('')
+  const [adminKey, setAdminKey] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -35,6 +37,12 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
     setMessage('')
     setError('')
     try {
+      if (adminMode && authView === 'signin') {
+        const session = await authenticateRentSaathiAdmin(adminId, adminKey)
+        saveAuthSession(session)
+        onSuccess(session)
+        return
+      }
       if (authView === 'forgot') {
         await requestPasswordReset(email)
         setMessage('यदि इस ईमेल पर अकाउंट है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। अपना Inbox और Spam फ़ोल्डर देखें।')
@@ -85,8 +93,11 @@ export default function AuthPanel({ language, onClose, onSuccess, defaultAccount
             <label>आपका पूरा नाम<input required value={fullName} onChange={event => setFullName(event.target.value)} autoComplete="name" /></label>
             <label>खाता किसके लिए है?<select value={accountType} onChange={event => setAccountType(event.target.value as 'candidate' | 'employer')}><option value="candidate">काम खोजने वाला</option><option value="employer">नौकरी देने वाला</option></select></label>
           </>}
-          <label>ईमेल पता<input required type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" /></label>
-          {authView !== 'forgot' && <label>पासवर्ड<div className="auth-password-field"><input required type={showPassword ? 'text' : 'password'} minLength={8} value={password} onChange={event => setPassword(event.target.value)} autoComplete={authView === 'recovery' || mode === 'signup' ? 'new-password' : 'current-password'} /><button type="button" className="auth-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'पासवर्ड छिपाएँ' : 'पासवर्ड दिखाएँ'}>{showPassword ? 'छिपाएँ' : 'दिखाएँ'}</button></div></label>}
+          {adminMode && authView === 'signin' ? <>
+            <label>Admin User ID<input required value={adminId} onChange={event => setAdminId(event.target.value)} autoComplete="username" /></label>
+            <label>Admin Access Key<input required type="password" value={adminKey} onChange={event => setAdminKey(event.target.value)} autoComplete="current-password" /></label>
+          </> : <><label>ईमेल पता<input required type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" /></label>
+          {authView !== 'forgot' && <label>पासवर्ड<div className="auth-password-field"><input required type={showPassword ? 'text' : 'password'} minLength={8} value={password} onChange={event => setPassword(event.target.value)} autoComplete={authView === 'recovery' || mode === 'signup' ? 'new-password' : 'current-password'} /><button type="button" className="auth-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'पासवर्ड छिपाएँ' : 'पासवर्ड दिखाएँ'}>{showPassword ? 'छिपाएँ' : 'दिखाएँ'}</button></div></label>}</>}
           {authView === 'recovery' && <label>पासवर्ड दोबारा लिखें<input required type={showPassword ? 'text' : 'password'} minLength={8} value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} autoComplete="new-password" /></label>}
           {error && <p className="auth-error" role="alert">{error}</p>}
           {message && <p className="auth-message" role="status">{message}</p>}
