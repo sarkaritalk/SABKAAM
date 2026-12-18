@@ -4,9 +4,14 @@ import ReactDOM from 'react-dom/client'
 const root = ReactDOM.createRoot(document.getElementById('root')!)
 
 async function startApp() {
-  const isRentalsPage = window.location.pathname.replace(/\/$/, '').endsWith('/rentals')
+  // RentSaathi has its own Cloudflare Worker hostname. On that hostname,
+  // the root URL is the marketplace homepage; /rentals remains supported.
+  // The SABKAAM Jobs hostname continues to load the existing Jobs app.
+  const isRentSaathiHost = window.location.hostname.toLowerCase().includes('rentsaathi')
+  const isRentalsPath = window.location.pathname.replace(/\/$/, '').endsWith('/rentals')
+  const isRentSaathiPage = isRentSaathiHost || isRentalsPath
 
-  if (isRentalsPage) {
+  if (isRentSaathiPage) {
     const { default: RentalMarketplace } = await import('./RentalMarketplace')
     document.title = 'RentSaathi — Buy, Sell & Rent Marketplace'
     root.render(
