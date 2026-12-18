@@ -180,3 +180,56 @@
   }
   .rs-bottom-nav button:nth-child(3) small{margin-top:-1px}
 }
+
+
+/* Opaque floating dock with a raised central favorite island */
+@media(max-width:560px){
+  .rs-language{width:88px!important;min-width:88px!important;max-width:88px!important;padding:0 7px!important}
+  .rs-language select{
+    width:66px!important;max-width:66px!important;
+    padding:7px 21px 7px 1px!important;
+    background-position:right 4px center!important;background-size:11px 11px!important;
+  }
+  .rs-bottom-nav{
+    background:#fff!important;opacity:1!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    isolation:isolate;overflow:visible!important;
+    border:1px solid rgba(226,234,228,.95)!important;
+    box-shadow:0 12px 32px rgba(18,35,28,.16),inset 0 1px 0 #fff!important;
+    border-radius:25px!important;
+  }
+  .rs-bottom-nav::before{
+    content:"";position:absolute;z-index:-1;
+    width:94px;height:94px;left:50%;top:-37px;
+    transform:translateX(-50%);
+    border-radius:50%;background:#fff;
+    box-shadow:0 -7px 13px rgba(18,35,28,.035);
+  }
+  .rs-bottom-nav button:nth-child(3){
+    position:relative;z-index:2;margin-top:-32px!important;
+    min-height:78px!important;overflow:visible!important;
+    justify-content:flex-end!important;padding-bottom:1px!important;
+  }
+  .rs-bottom-nav button:nth-child(3) span{
+    width:58px!important;height:58px!important;
+    border:5px solid #fff!important;border-radius:50%!important;
+    display:grid!important;place-items:center!important;
+    background:linear-gradient(145deg,#164b3e,#0d382f)!important;
+    color:#fff!important;font-size:29px!important;line-height:1!important;
+    box-shadow:0 7px 18px rgba(13,56,47,.22),inset 0 1px 0 rgba(255,255,255,.25)!important;
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s!important;
+  }
+  .rs-bottom-nav button:nth-child(3).active span,
+  .rs-bottom-nav button:nth-child(3) span.has-saved{
+    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
+    color:#ed3657!important;
+    box-shadow:0 7px 18px rgba(237,54,87,.19),inset 0 1px 0 #fff!important;
+    animation:rsHeartPop .34s cubic-bezier(.2,.9,.3,1.4);
+  }
+  .rs-bottom-nav button:nth-child(3) small{margin-top:3px!important}
+  .rs-bottom-nav button.active:not(:nth-child(3)){
+    background:linear-gradient(145deg,#164b3e,#0d382f)!important;
+    color:#fff!important;
+    box-shadow:0 5px 13px rgba(13,56,47,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  }
+}
