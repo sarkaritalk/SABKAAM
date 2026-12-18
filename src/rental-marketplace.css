@@ -285,3 +285,61 @@
 .rs-admin-entry{border:0;background:transparent;color:#748278;font:inherit;font-size:10px;cursor:pointer;padding:6px 8px}
 .rs-admin-entry:hover{color:#174638;text-decoration:underline}
 @media(max-width:560px){.rs-category-grid button .rs-category-photo{height:64px}}
+
+/* Full-image RentSaathi hero: preserve the uploaded photo's natural aspect ratio at every zoom. */
+.rs-hero-premium{
+  display:block!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  overflow:hidden;
+}
+.rs-hero-premium .rs-hero-picture{
+  display:block;
+  width:100%;
+  height:auto;
+  line-height:0;
+}
+.rs-hero-premium .rs-hero-image{
+  display:block;
+  position:static!important;
+  inset:auto!important;
+  z-index:0!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.rs-hero-premium .rs-hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:1!important;
+  pointer-events:none;
+}
+.rs-hero-premium .rs-hero-copy{
+  position:absolute!important;
+  z-index:2!important;
+  top:50%;
+  left:6%;
+  right:6%;
+  width:auto;
+  max-width:650px;
+  transform:translateY(-50%);
+}
+@media(max-width:850px){
+  .rs-hero-premium .rs-hero-copy{left:5%;right:5%}
+}
+@media(max-width:560px){
+  .rs-hero-premium{padding:0!important;min-height:0!important;align-items:initial!important}
+  .rs-hero-premium .rs-hero-copy{
+    top:auto;
+    bottom:0;
+    left:20px;
+    right:20px;
+    width:auto;
+    max-width:none;
+    padding:18px 0 20px;
+    transform:none;
+  }
+}
