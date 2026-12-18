@@ -353,3 +353,48 @@ export async function getMyNotifications(accessToken: string) {
     { accessToken },
   )
 }
+
+
+export type RentSaathiSettings = {
+  images: Record<string, string>
+  heroTitle: string
+  heroSubtitle: string
+  heroDescription: string
+  heroKicker: string
+  primaryColor: string
+  accentColor: string
+  heroOverlay: number
+}
+
+export async function getRentSaathiSettings(): Promise<RentSaathiSettings> {
+  const rows = await request<Array<{ settings: RentSaathiSettings }>>(
+    '/rest/v1/rentsaathi_site_settings?select=settings&id=eq.homepage&limit=1',
+  )
+  return rows[0]?.settings ?? { images: {}, heroTitle: 'What do you need?', heroSubtitle: 'Find it. Buy it. Rent it.', heroDescription: 'Find what you need. Sell what you no longer need. Discover homes, vehicles, furniture, shops, equipment and more—all in one place.', heroKicker: 'RENTSAATHI · INDIA-WIDE MARKETPLACE', primaryColor: '#174638', accentColor: '#e9c879', heroOverlay: 72 }
+}
+
+export async function saveRentSaathiSettings(accessToken: string, settings: RentSaathiSettings, userId: string) {
+  const rows = await request<Array<{ id: string }>>('/rest/v1/rentsaathi_site_settings?on_conflict=id', {
+    method: 'POST', accessToken,
+    prefer: 'resolution=merge-duplicates,return=representation',
+    body: { id: 'homepage', settings, updated_by: userId, updated_at: new Date().toISOString() },
+  })
+  if (!rows?.some(row => row.id === 'homepage')) throw new BackendError('RentSaathi सेटिंग सेव होने की पुष्टि नहीं मिली।')
+  return rows[0]
+}
+
+export async function uploadRentSaathiMedia(accessToken: string, file: File, slot: string): Promise<string> {
+  if (!supabaseUrl || !publishableKey) throw new BackendError('Supabase backend configured नहीं है।')
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '').slice(-70) || 'image'
+  const path = `${slot}/${crypto.randomUUID()}-${safeName}`
+  const response = await fetch(`${supabaseUrl}/storage/v1/object/rentsaathi-media/${path.split('/').map(encodeURIComponent).join('/')}`, {
+    method: 'POST',
+    headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': file.type, 'x-upsert': 'false' },
+    body: file,
+  })
+  if (!response.ok) {
+    const body = await response.text()
+    throw new BackendError(body || `Media upload failed (${response.status})`, response.status)
+  }
+  return `${supabaseUrl}/storage/v1/object/public/rentsaathi-media/${path.split('/').map(encodeURIComponent).join('/')}`
+}
