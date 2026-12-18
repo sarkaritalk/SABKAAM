@@ -90,22 +90,8 @@
 .rs-saved-list{display:grid;gap:9px;margin-top:16px}
 .rs-saved-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid #e5ebe4;border-radius:11px;background:#fff;color:#284536;cursor:pointer}
 .rs-saved-list button span{font-size:11px;color:#7b8b80}
-@media(max-width:560px){
- .rs-topbar{position:sticky;top:0;z-index:500}
- .rs-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:600;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e3eae3;box-shadow:0 -8px 24px rgba(20,45,34,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
- .rs-bottom-nav button{border:0;background:transparent;color:#718076;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;cursor:pointer;transition:background .18s,color .18s}
- .rs-bottom-nav button span{font-size:21px;line-height:1.1}
- .rs-bottom-nav button small{font-size:9px;font-weight:700}
- .rs-bottom-nav button.active,.rs-bottom-nav button:active{color:#102f68;background:#edf2fc}
- .rent-main{padding-bottom:78px}
- .rent-footer{padding-bottom:100px}
- .rs-mobile-panel{scroll-margin-top:90px}
-}
 
-
-/* Premium mobile header, floating navigation and animated favorites */
-@media(max-width:560px){
-  .rs-topbar{
+.rs-topbar{
     display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
     justify-content:space-between!important;gap:6px!important;
     min-height:58px!important;height:58px!important;padding:7px 9px!important;
@@ -120,35 +106,8 @@
   .rs-language{width:82px!important;min-width:82px!important;max-width:82px!important;min-height:33px!important;padding:0 5px!important;gap:2px!important}
   .rs-language>span{font-size:12px}
   .rs-language select{width:61px!important;max-width:61px!important;font-size:9px!important;padding:7px 13px 7px 1px!important;background-size:10px 10px!important}
-  .rs-topbar .rent-post{padding:8px 7px!important;font-size:8px!important;white-space:nowrap;min-width:0}
-  .rs-bottom-nav{
-    left:9px!important;right:9px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
-    border:1px solid rgba(255,255,255,.8)!important;border-radius:22px!important;
-    padding:7px 5px!important;background:rgba(255,255,255,.94)!important;
-    box-shadow:0 12px 34px rgba(18,35,28,.18),inset 0 1px 0 #fff!important;
-    grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
-  }
-  .rs-bottom-nav button{
-    min-height:53px!important;border-radius:16px!important;gap:3px!important;
-    color:#6f7c75!important;position:relative;isolation:isolate;
-    -webkit-tap-highlight-color:transparent;
-    transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s;
-  }
-  .rs-bottom-nav button span{font-size:23px!important;line-height:1!important;display:block}
-  .rs-bottom-nav button small{font-size:9px!important;font-weight:750;letter-spacing:.1px}
-  .rs-bottom-nav button.active{
-    background:linear-gradient(145deg,#164b3e,#0d382f)!important;color:#fff!important;
-    box-shadow:0 5px 13px rgba(13,56,47,.25),inset 0 1px 0 rgba(255,255,255,.18)!important;
-    transform:translateY(-4px) scale(1.02);
-  }
-  .rs-bottom-nav button:active{transform:scale(.91)!important;background:#e9f0eb!important;color:#174b3d!important}
-  .rs-bottom-nav button.active:active{background:#164b3e!important;color:#fff!important}
-  .rs-bottom-nav button:nth-child(3){overflow:visible}
-  .rs-bottom-nav button:nth-child(3) span{font-size:27px!important}
-  .rs-bottom-nav button:nth-child(3).active span,.rs-bottom-nav button:nth-child(3) span.has-saved{color:#ff526b!important;text-shadow:0 2px 10px rgba(255,82,107,.28)}
-  .rent-main{padding-bottom:92px!important}
-  .rent-footer{padding-bottom:112px!important}
-}
+  .rs-topbar .rent-post{padding:8px 7px!important;font-size:8px!important;white-space:nowrap;min-width:0
+
 .rs-favorite{
   width:34px;height:34px;min-width:34px;padding:0!important;border:0!important;
   border-radius:50%!important;background:transparent!important;color:#89958d!important;
@@ -163,553 +122,123 @@
 @media(prefers-reduced-motion:reduce){.rs-favorite,.rs-bottom-nav button{animation:none!important;transition:none!important}}
 
 
+
+/* RentSaathi mobile dock — one authoritative rule set */
+.rs-bottom-nav{display:none}
 @media(max-width:560px){
-  .rs-bottom-nav button:nth-child(3){margin-top:-17px;overflow:visible}
-  .rs-bottom-nav button:nth-child(3) span{
-    width:47px;height:47px;border-radius:50%;
-    display:grid;place-items:center;
-    background:linear-gradient(145deg,#164b3e,#0d382f);
-    color:#fff!important;border:4px solid #fff;
-    box-shadow:0 5px 16px rgba(13,56,47,.24);
-    font-size:25px!important;
+  .rs-topbar{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:space-between!important;gap:6px!important;
+    min-height:58px!important;height:58px!important;padding:7px 9px!important;
   }
-  .rs-bottom-nav button:nth-child(3).active span{
-    background:linear-gradient(145deg,#fff0f2,#ffe2e8);
-    color:#ed3657!important;
-    box-shadow:0 5px 16px rgba(237,54,87,.18);
-  }
-  .rs-bottom-nav button:nth-child(3) small{margin-top:-1px}
-}
+  .rs-topbar .rent-brand{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;white-space:nowrap}
+  .rs-topbar .rent-logo{width:29px;height:29px;flex:0 0 29px}
+  .rs-topbar .rent-brand b{font-size:13px!important;line-height:1.1;display:block}
+  .rs-topbar .rent-brand small,.rs-topbar nav{display:none!important}
+  .rs-top-actions{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0;gap:4px!important;align-items:center}
+  .rs-login{padding:7px 8px!important;font-size:9px!important;max-width:54px!important;min-width:48px}
+  .rs-language{width:82px!important;min-width:82px!important;max-width:82px!important;min-height:33px!important;padding:0 5px!important;gap:2px!important}
+  .rs-language>span{font-size:12px}
+  .rs-language select{width:61px!important;max-width:61px!important;font-size:9px!important;padding:7px 13px 7px 1px!important;background-size:10px 10px!important}
+  .rs-topbar .rent-post{padding:8px 7px!important;font-size:8px!important;white-space:nowrap;min-width:0}
 
-
-/* Opaque floating dock with a raised central favorite island */
-@media(max-width:560px){
-  .rs-language{width:88px!important;min-width:88px!important;max-width:88px!important;padding:0 7px!important}
-  .rs-language select{
-    width:66px!important;max-width:66px!important;
-    padding:7px 21px 7px 1px!important;
-    background-position:right 4px center!important;background-size:11px 11px!important;
-  }
-  .rs-bottom-nav{
-    background:#fff!important;opacity:1!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    isolation:isolate;overflow:visible!important;
-    border:1px solid rgba(226,234,228,.95)!important;
-    box-shadow:0 12px 32px rgba(18,35,28,.16),inset 0 1px 0 #fff!important;
-    border-radius:25px!important;
-  }
-  .rs-bottom-nav::before{
-    content:"";position:absolute;z-index:-1;
-    width:94px;height:94px;left:50%;top:-37px;
-    transform:translateX(-50%);
-    border-radius:50%;background:#fff;
-    box-shadow:0 -7px 13px rgba(18,35,28,.035);
-  }
-  .rs-bottom-nav button:nth-child(3){
-    position:relative;z-index:2;margin-top:-32px!important;
-    min-height:78px!important;overflow:visible!important;
-    justify-content:flex-end!important;padding-bottom:1px!important;
-  }
-  .rs-bottom-nav button:nth-child(3) span{
-    width:58px!important;height:58px!important;
-    border:5px solid #fff!important;border-radius:50%!important;
-    display:grid!important;place-items:center!important;
-    background:linear-gradient(145deg,#164b3e,#0d382f)!important;
-    color:#fff!important;font-size:29px!important;line-height:1!important;
-    box-shadow:0 7px 18px rgba(13,56,47,.22),inset 0 1px 0 rgba(255,255,255,.25)!important;
-    transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s!important;
-  }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
-    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    color:#ed3657!important;
-    box-shadow:0 7px 18px rgba(237,54,87,.19),inset 0 1px 0 #fff!important;
-    animation:rsHeartPop .34s cubic-bezier(.2,.9,.3,1.4);
-  }
-  .rs-bottom-nav button:nth-child(3) small{margin-top:3px!important}
-  .rs-bottom-nav button.active:not(:nth-child(3)){
-    background:linear-gradient(145deg,#164b3e,#0d382f)!important;
-    color:#fff!important;
-    box-shadow:0 5px 13px rgba(13,56,47,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
-  }
-}
-
-
-/* Corrected mobile dock: solid bottom sheet, icon-only active feedback */
-@media(max-width:560px){
-  .rs-bottom-nav{
+  nav.rs-bottom-nav{
     position:fixed!important;left:0!important;right:0!important;bottom:0!important;
-    z-index:9999!important;
-    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-    align-items:end!important;gap:0!important;
-    min-height:84px!important;
-    padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+    z-index:9999!important;display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:end!important;justify-items:center!important;gap:0!important;
+    height:84px!important;min-height:84px!important;
     box-sizing:border-box!important;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+    margin:0!important;overflow:visible!important;isolation:isolate!important;
     background:#fff!important;opacity:1!important;
     border:0!important;border-top:1px solid #e7ece8!important;
-    border-radius:22px 22px 0 0!important;
+    border-radius:18px 18px 0 0!important;
     box-shadow:0 -8px 24px rgba(18,35,28,.12)!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    overflow:visible!important;isolation:isolate!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    transform:none!important;animation:none!important;
   }
-  .rs-bottom-nav::before{
-    content:""!important;position:absolute!important;z-index:-1!important;
-    width:88px!important;height:48px!important;left:50%!important;top:-28px!important;
-    transform:translateX(-50%)!important;
-    background:#fff!important;border-radius:48px 48px 0 0!important;
-    box-shadow:0 -1px 0 #e7ece8!important;
-  }
-  .rs-bottom-nav button,
-  .rs-bottom-nav button.active,
-  .rs-bottom-nav button:active,
-  .rs-bottom-nav button.active:active{
-    appearance:none!important;border:0!important;outline:0!important;
-    background:transparent!important;box-shadow:none!important;
-    color:#738078!important;transform:none!important;
-    min-width:0!important;min-height:60px!important;
-    border-radius:0!important;padding:3px 0!important;margin:0!important;
+  nav.rs-bottom-nav::before,nav.rs-bottom-nav::after{content:none!important;display:none!important}
+  nav.rs-bottom-nav>button,
+  nav.rs-bottom-nav>button.active,
+  nav.rs-bottom-nav>button:active,
+  nav.rs-bottom-nav>button:focus,
+  nav.rs-bottom-nav>button:focus-visible{
+    appearance:none!important;-webkit-appearance:none!important;
+    position:relative!important;inset:auto!important;
     display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;gap:4px!important;
+    align-items:center!important;justify-content:center!important;
+    width:100%!important;height:62px!important;min-width:0!important;min-height:62px!important;
+    margin:0!important;padding:2px 0!important;gap:4px!important;
+    border:0!important;border-radius:0!important;outline:0!important;
+    background:transparent!important;background-color:transparent!important;background-image:none!important;
+    color:#68766f!important;box-shadow:none!important;
+    transform:none!important;animation:none!important;
     -webkit-tap-highlight-color:transparent!important;
-    transition:color .18s ease!important;
+    transition:none!important;
   }
-  .rs-bottom-nav button span{
-    width:38px!important;height:38px!important;min-width:38px!important;
+  nav.rs-bottom-nav>button::before,nav.rs-bottom-nav>button::after{content:none!important;display:none!important}
+  nav.rs-bottom-nav>button>span{
     display:grid!important;place-items:center!important;
-    border-radius:50%!important;background:transparent!important;
-    border:0!important;box-shadow:none!important;
-    color:#738078!important;font-size:23px!important;line-height:1!important;
-    transition:background .18s ease,color .18s ease,transform .2s cubic-bezier(.2,.8,.2,1)!important;
+    width:42px!important;height:42px!important;min-width:42px!important;
+    box-sizing:border-box!important;border-radius:50%!important;
+    border:1px solid transparent!important;background:transparent!important;
+    color:#68766f!important;box-shadow:none!important;text-shadow:none!important;
+    font-size:24px!important;line-height:1!important;
+    transform:scale(1)!important;animation:none!important;
+    transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
   }
-  .rs-bottom-nav button small{
-    display:block!important;color:inherit!important;font-size:9px!important;
-    line-height:1.1!important;font-weight:700!important;
+  nav.rs-bottom-nav>button>small{
+    display:block!important;margin:0!important;padding:0!important;
+    background:transparent!important;color:#68766f!important;
+    font-size:9px!important;font-weight:700!important;line-height:1.1!important;
   }
-  .rs-bottom-nav button.active{color:#174b3d!important}
-  .rs-bottom-nav button.active span{
-    background:#e7f0eb!important;color:#174b3d!important;
-    box-shadow:inset 0 0 0 1px rgba(23,75,61,.06)!important;
+  /* Active feedback stays inside the icon circle, never the whole tab. */
+  nav.rs-bottom-nav>button.active>span{
+    background:#f3e8c5!important;border-color:#e9d9a5!important;color:#174b3d!important;
+    box-shadow:0 2px 7px rgba(129,103,39,.12)!important;
   }
-  .rs-bottom-nav button:active span{
-    background:#e7f0eb!important;color:#174b3d!important;
-    transform:scale(.92)!important;
+  nav.rs-bottom-nav>button:nth-child(2).active>span{
+    background:#eee3ff!important;border-color:#dfcaff!important;color:#7138c8!important;
   }
-  .rs-bottom-nav button:nth-child(3){
-    position:relative!important;z-index:3!important;
-    min-height:78px!important;margin-top:-31px!important;
-    justify-content:flex-end!important;padding-bottom:2px!important;
+  nav.rs-bottom-nav>button:active>span{transform:scale(.94)!important}
+  /* Raised center favorite: only its heart circle receives the bounce. */
+  nav.rs-bottom-nav>button:nth-child(3){
+    align-self:start!important;justify-content:flex-start!important;
+    height:76px!important;min-height:76px!important;
+    margin-top:-22px!important;padding:0!important;gap:3px!important;
+    background:transparent!important;color:#174b3d!important;
+    border:0!important;box-shadow:none!important;transform:none!important;animation:none!important;
   }
-  .rs-bottom-nav button:nth-child(3) span{
-    width:60px!important;height:60px!important;min-width:60px!important;
-    border:5px solid #fff!important;
-    background:linear-gradient(145deg,#164b3e,#0d382f)!important;
-    color:#fff!important;font-size:29px!important;
-    box-shadow:0 6px 17px rgba(13,56,47,.2)!important;
+  nav.rs-bottom-nav>button:nth-child(3)>span{
+    width:62px!important;height:62px!important;min-width:62px!important;
+    border:3px solid #fff!important;border-radius:50%!important;
+    background:linear-gradient(145deg,#195642,#103c31)!important;
+    color:#fff!important;font-size:31px!important;
+    box-shadow:0 6px 15px rgba(13,56,47,.2)!important;
+    transform-origin:center!important;animation:none!important;
   }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
+  nav.rs-bottom-nav>button:nth-child(3).active>span,
+  nav.rs-bottom-nav>button:nth-child(3)>span.has-saved{
     background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    color:#ed3657!important;
-    box-shadow:0 6px 17px rgba(237,54,87,.18)!important;
-    animation:rsHeartPop .34s cubic-bezier(.2,.9,.3,1.4);
+    color:#e73555!important;border-color:#fff!important;
+    box-shadow:0 6px 15px rgba(237,54,87,.17)!important;
+    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
   }
-  .rs-bottom-nav button:nth-child(3):active span{
-    transform:scale(.92)!important;background:#ffe1e7!important;color:#ed3657!important;
-  }
+  nav.rs-bottom-nav>button:nth-child(3):active>span{transform:scale(1.04)!important}
+  nav.rs-bottom-nav>button:nth-child(3)>small{color:#53645b!important;font-size:9px!important}
   .rent-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   .rent-footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 }
-
-
-/* RentSaathi premium mobile dock — brand-matched icon-only active states */
-@keyframes rsDockBounce {
-  0%{transform:translateY(0) scale(1)}
-  28%{transform:translateY(-10px) scale(1.06)}
-  52%{transform:translateY(1px) scale(.96)}
-  74%{transform:translateY(-4px) scale(1.02)}
-  100%{transform:translateY(0) scale(1)}
-}
-@keyframes rsDockHeart {
+@keyframes rsDockHeart{
   0%{transform:translateY(0) scale(1)}
   30%{transform:translateY(-11px) scale(1.12)}
   55%{transform:translateY(1px) scale(.94)}
   78%{transform:translateY(-4px) scale(1.04)}
   100%{transform:translateY(0) scale(1)}
 }
-@media(max-width:560px){
-  .rs-bottom-nav{
-    background:#fff!important;opacity:1!important;
-    border:0!important;border-top:1px solid #e7ece8!important;
-    border-radius:22px 22px 0 0!important;
-    box-shadow:0 -8px 24px rgba(18,35,28,.12)!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    overflow:visible!important;isolation:isolate!important;
-    padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
-  }
-  /* Small dock notch only; no oversized white circle around the heart */
-  .rs-bottom-nav::before{
-    content:""!important;position:absolute!important;z-index:-1!important;
-    width:74px!important;height:28px!important;left:50%!important;top:-17px!important;
-    transform:translateX(-50%)!important;
-    background:#fff!important;border-radius:42px 42px 0 0!important;
-    box-shadow:none!important;
-  }
-  .rs-bottom-nav button,
-  .rs-bottom-nav button.active,
-  .rs-bottom-nav button:active,
-  .rs-bottom-nav button.active:active{
-    background:transparent!important;box-shadow:none!important;
-    border:0!important;border-radius:0!important;
-    color:#68766f!important;transform:none!important;
-    min-height:60px!important;padding:3px 0!important;margin:0!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;gap:4px!important;
-    -webkit-tap-highlight-color:transparent!important;
-  }
-  .rs-bottom-nav button span{
-    width:42px!important;height:42px!important;min-width:42px!important;
-    border-radius:50%!important;display:grid!important;place-items:center!important;
-    background:transparent!important;border:1px solid transparent!important;
-    box-shadow:none!important;color:#66766e!important;
-    font-size:24px!important;line-height:1!important;
-    transition:background .2s ease,color .2s ease,transform .24s cubic-bezier(.2,.8,.2,1),border-color .2s ease!important;
-  }
-  .rs-bottom-nav button.active{color:#174b3d!important}
-  .rs-bottom-nav button.active span{
-    background:linear-gradient(145deg,#f7f0d9,#efe3b8)!important;
-    border-color:#ead9a3!important;color:#174b3d!important;
-    box-shadow:0 3px 9px rgba(129,103,39,.12)!important;
-    animation:rsDockBounce .48s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:active span{
-    background:#f2e8c9!important;color:#174b3d!important;
-    transform:scale(.9)!important;
-  }
-  .rs-bottom-nav button small{
-    display:block!important;color:inherit!important;font-size:9px!important;
-    line-height:1.1!important;font-weight:700!important;
-  }
-  /* Floating favorite: one green circle, no oversized outer white bubble */
-  .rs-bottom-nav button:nth-child(3){
-    position:relative!important;z-index:3!important;
-    min-height:78px!important;margin-top:-27px!important;
-    justify-content:flex-end!important;padding-bottom:2px!important;
-  }
-  .rs-bottom-nav button:nth-child(3) span{
-    width:62px!important;height:62px!important;min-width:62px!important;
-    border:3px solid #fff!important;border-radius:50%!important;
-    background:linear-gradient(145deg,#195642,#103c31)!important;
-    color:#fff!important;font-size:31px!important;
-    box-shadow:0 6px 15px rgba(13,56,47,.2)!important;
-    animation:none!important;
-  }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
-    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    border-color:#fff!important;color:#e73555!important;
-    box-shadow:0 6px 15px rgba(237,54,87,.17)!important;
-    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:nth-child(3):active span{
-    transform:translateY(-5px) scale(1.05)!important;
-  }
-}
-
-
-/* Final mobile dock interaction fix: never paint or animate the dock cells */
-@media(max-width:560px){
-  .rs-bottom-nav button,
-  .rs-bottom-nav button.active,
-  .rs-bottom-nav button:focus,
-  .rs-bottom-nav button:focus-visible,
-  .rs-bottom-nav button:active,
-  .rs-bottom-nav button.active:active{
-    background:transparent!important;
-    background-color:transparent!important;
-    box-shadow:none!important;
-    outline:none!important;
-    transform:none!important;
-    animation:none!important;
-    -webkit-tap-highlight-color:transparent!important;
-    -webkit-appearance:none!important;
-    appearance:none!important;
-  }
-  .rs-bottom-nav button::before,
-  .rs-bottom-nav button::after{
-    content:none!important;
-    display:none!important;
-    background:transparent!important;
-    box-shadow:none!important;
-  }
-  .rs-bottom-nav button span{
-    -webkit-tap-highlight-color:transparent!important;
-    transform-origin:center center!important;
-  }
-  .rs-bottom-nav button.active span{
-    background:linear-gradient(145deg,#f7f0d9,#efe3b8)!important;
-    color:#174b3d!important;
-    border-color:#ead9a3!important;
-    box-shadow:0 3px 9px rgba(129,103,39,.12)!important;
-    animation:rsDockBounce .48s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:active span{
-    background:#f2e8c9!important;
-    color:#174b3d!important;
-    transform:scale(.9)!important;
-  }
-  .rs-bottom-nav button:nth-child(3){
-    animation:none!important;
-    transform:none!important;
-  }
-  .rs-bottom-nav button:nth-child(3) span{
-    animation:none!important;
-    will-change:transform;
-  }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
-    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    color:#e73555!important;
-    border-color:#fff!important;
-    box-shadow:0 6px 15px rgba(237,54,87,.17)!important;
-    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:nth-child(3):active span{
-    transform:translateY(-5px) scale(1.05)!important;
-  }
-}
-
-
-/* Hard reset: active feedback belongs to icon spans only; dock geometry never animates */
-@media(max-width:560px){
-  .rs-bottom-nav{
-    height:88px!important;min-height:88px!important;
-    grid-template-rows:1fr!important;
-    align-items:center!important;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
-    box-sizing:border-box!important;
-    overflow:visible!important;
-  }
-  .rs-bottom-nav button,
-  .rs-bottom-nav button.active,
-  .rs-bottom-nav button:active,
-  .rs-bottom-nav button:focus,
-  .rs-bottom-nav button:focus-visible,
-  .rs-bottom-nav button.active:active{
-    position:relative!important;
-    inset:auto!important;
-    width:auto!important;height:60px!important;min-height:60px!important;
-    margin:0!important;padding:0!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;
-    gap:4px!important;
-    background:transparent!important;background-color:transparent!important;
-    color:#68766f!important;box-shadow:none!important;border:0!important;
-    border-radius:0!important;outline:0!important;
-    transform:none!important;animation:none!important;
-    -webkit-tap-highlight-color:transparent!important;
-  }
-  .rs-bottom-nav button::before,
-  .rs-bottom-nav button::after{content:none!important;display:none!important}
-  .rs-bottom-nav button span{
-    width:42px!important;height:42px!important;min-width:42px!important;
-    display:grid!important;place-items:center!important;
-    border-radius:50%!important;border:1px solid transparent!important;
-    background:transparent!important;box-shadow:none!important;
-    color:#68766f!important;
-    transform:none!important;animation:none!important;
-    transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
-  }
-  .rs-bottom-nav button.active span,
-  .rs-bottom-nav button:active span{
-    background:#efe6c9!important;border-color:#e6d8ad!important;
-    color:#174b3d!important;box-shadow:0 2px 7px rgba(129,103,39,.12)!important;
-    transform:none!important;animation:none!important;
-  }
-  .rs-bottom-nav button small{color:inherit!important}
-  /* Favorite is removed from grid sizing: only its heart medallion bounces */
-  .rs-bottom-nav button:nth-child(3){
-    position:absolute!important;left:50%!important;top:-24px!important;
-    inset-inline:auto!important;bottom:auto!important;
-    width:76px!important;height:82px!important;min-height:0!important;
-    margin:0!important;padding:0!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:flex-start!important;
-    gap:2px!important;transform:translateX(-50%)!important;
-    background:transparent!important;box-shadow:none!important;
-    border:0!important;animation:none!important;
-  }
-  .rs-bottom-nav button:nth-child(3) span{
-    width:62px!important;height:62px!important;min-width:62px!important;
-    border:3px solid #fff!important;border-radius:50%!important;
-    display:grid!important;place-items:center!important;
-    background:linear-gradient(145deg,#195642,#103c31)!important;
-    color:#fff!important;font-size:31px!important;
-    box-shadow:0 6px 15px rgba(13,56,47,.2)!important;
-    transform-origin:center!important;
-    animation:none!important;
-  }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
-    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    color:#e73555!important;
-    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:nth-child(3):active span{
-    transform:scale(1.04)!important;
-  }
-  .rs-bottom-nav button:nth-child(3) small{
-    display:block!important;margin:0!important;line-height:1.1!important;
-  }
-}
-
-
-/* RentSaathi compact mobile dock — single clean source of truth */
-@media (max-width:560px){
-  .rs-bottom-nav{
-    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
-    z-index:600!important;
-    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-    align-items:end!important;justify-items:center!important;
-    height:82px!important;min-height:82px!important;
-    box-sizing:border-box!important;
-    padding:9px 7px calc(7px + env(safe-area-inset-bottom))!important;
-    margin:0!important;gap:0!important;
-    background:#fff!important;opacity:1!important;
-    border-top:1px solid #e8ece8!important;
-    box-shadow:0 -5px 18px rgba(20,45,34,.09)!important;
-    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-    overflow:visible!important;transform:none!important;animation:none!important;
-  }
-  .rs-bottom-nav::before,.rs-bottom-nav::after{content:none!important;display:none!important}
-  .rs-bottom-nav button,
-  .rs-bottom-nav button.active,
-  .rs-bottom-nav button:active,
-  .rs-bottom-nav button:focus,
-  .rs-bottom-nav button:focus-visible,
-  .rs-bottom-nav button.active:active{
-    position:static!important;inset:auto!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:flex-end!important;
-    width:100%!important;height:62px!important;min-height:62px!important;
-    margin:0!important;padding:0 0 1px!important;gap:4px!important;
-    border:0!important;border-radius:0!important;
-    background:transparent!important;background-color:transparent!important;
-    color:#53645b!important;box-shadow:none!important;outline:0!important;
-    transform:none!important;animation:none!important;
-    -webkit-tap-highlight-color:transparent!important;appearance:none!important;
-  }
-  .rs-bottom-nav button::before,.rs-bottom-nav button::after{content:none!important;display:none!important}
-  .rs-bottom-nav button span{
-    display:grid!important;place-items:center!important;
-    width:42px!important;height:42px!important;min-width:42px!important;
-    box-sizing:border-box!important;border-radius:50%!important;
-    border:1px solid transparent!important;
-    background:transparent!important;color:#52635a!important;
-    box-shadow:none!important;text-shadow:none!important;
-    font-size:23px!important;line-height:1!important;
-    transform:none!important;animation:none!important;
-    transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
-  }
-  .rs-bottom-nav button small{
-    display:block!important;margin:0!important;padding:0!important;
-    background:transparent!important;color:#53645b!important;
-    font-size:10px!important;font-weight:700!important;line-height:1.2!important;
-  }
-  /* Active state is painted only inside each icon's circle */
-  .rs-bottom-nav button.active span{
-    background:#f3e8c5!important;border-color:#e9d9a5!important;
-    color:#174b3d!important;box-shadow:0 2px 7px rgba(129,103,39,.12)!important;
-  }
-  .rs-bottom-nav button:nth-child(2).active span{
-    background:#eee3ff!important;border-color:#dfcaff!important;color:#7138c8!important;
-  }
-  .rs-bottom-nav button:active span{
-    background:#f3e8c5!important;color:#174b3d!important;
-    transform:scale(.94)!important;
-  }
-  /* Center favorite medallion: only this circle moves; dock and cell stay fixed */
-  .rs-bottom-nav button:nth-child(3),
-  .rs-bottom-nav button:nth-child(3).active,
-  .rs-bottom-nav button:nth-child(3):active{
-    position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
-    align-self:start!important;justify-content:flex-start!important;
-    height:72px!important;min-height:72px!important;
-    margin-top:-19px!important;padding:0!important;gap:3px!important;
-    background:transparent!important;color:#174b3d!important;
-    border:0!important;box-shadow:none!important;
-    transform:none!important;animation:none!important;overflow:visible!important;
-  }
-  .rs-bottom-nav button:nth-child(3) span{
-    width:62px!important;height:62px!important;min-width:62px!important;
-    border:3px solid #fff!important;border-radius:50%!important;
-    background:linear-gradient(145deg,#176047,#103f32)!important;
-    color:#fff!important;font-size:31px!important;
-    box-shadow:0 5px 13px rgba(13,56,47,.19)!important;
-    transform-origin:center!important;animation:none!important;
-  }
-  .rs-bottom-nav button:nth-child(3).active span,
-  .rs-bottom-nav button:nth-child(3) span.has-saved{
-    background:linear-gradient(145deg,#fff0f2,#ffe1e7)!important;
-    color:#e73555!important;border-color:#fff!important;
-    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  .rs-bottom-nav button:nth-child(3):active span{
-    transform:scale(1.04)!important;
-  }
-  .rs-bottom-nav button:nth-child(3) small{
-    color:#53645b!important;font-size:10px!important;line-height:1.1!important;
-  }
-}
-
-
-/* Definitive dock state reset: no active background on the button itself */
-@media (max-width:560px){
-  nav.rs-bottom-nav > button,
-  nav.rs-bottom-nav > button.active,
-  nav.rs-bottom-nav > button:active,
-  nav.rs-bottom-nav > button:focus,
-  nav.rs-bottom-nav > button:focus-visible{
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    box-shadow:none!important;
-    border-color:transparent!important;
-    outline:none!important;
-    transform:none!important;
-    animation:none!important;
-    -webkit-tap-highlight-color:transparent!important;
-  }
-  nav.rs-bottom-nav > button.active::before,
-  nav.rs-bottom-nav > button.active::after,
-  nav.rs-bottom-nav > button::before,
-  nav.rs-bottom-nav > button::after{
-    content:none!important;display:none!important;
-  }
-  nav.rs-bottom-nav > button > span{
-    background:transparent!important;
-    background-color:transparent!important;
-    box-shadow:none!important;
-    transform:scale(1)!important;
-    animation:none!important;
-  }
-  nav.rs-bottom-nav > button.active > span{
-    background:#f3e8c5!important;
-    background-color:#f3e8c5!important;
-    color:#174b3d!important;
-    border-color:#e9d9a5!important;
-    box-shadow:0 2px 7px rgba(129,103,39,.12)!important;
-  }
-  nav.rs-bottom-nav > button:nth-child(2).active > span{
-    background:#eee3ff!important;background-color:#eee3ff!important;
-    color:#7138c8!important;border-color:#dfcaff!important;
-  }
-  nav.rs-bottom-nav > button:nth-child(3).active > span,
-  nav.rs-bottom-nav > button:nth-child(3) > span.has-saved{
-    background:#fff0f2!important;background-color:#fff0f2!important;
-    color:#e73555!important;border-color:#fff!important;
-    animation:rsDockHeart .58s cubic-bezier(.2,.8,.25,1)!important;
-  }
-  nav.rs-bottom-nav > button:nth-child(3):active > span{
-    transform:scale(1.04)!important;
-  }
+@media(prefers-reduced-motion:reduce){
+  nav.rs-bottom-nav>button>span{transition:none!important}
+  nav.rs-bottom-nav>button:nth-child(3).active>span,
+  nav.rs-bottom-nav>button:nth-child(3)>span.has-saved{animation:none!important}
 }
