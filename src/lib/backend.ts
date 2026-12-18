@@ -415,3 +415,22 @@ export async function updatePasswordWithRecoveryToken(accessToken: string, passw
     body: { password },
   })
 }
+
+
+export async function authenticateRentSaathiAdmin(adminId: string, adminKey: string): Promise<AuthSession> {
+  if (!supabaseUrl || !publishableKey) throw new BackendError('Supabase backend configured नहीं है।')
+  const response = await fetch(`${supabaseUrl}/functions/v1/rentsaathi-admin-login`, {
+    method: 'POST',
+    headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ adminId: adminId.trim(), adminKey }),
+  })
+  const body = await response.text()
+  if (!response.ok) {
+    let message = 'Admin ID या Access Key सही नहीं है।'
+    try { const payload = JSON.parse(body) as { error?: string }; message = payload.error || message } catch { /* generic error */ }
+    throw new BackendError(message, response.status)
+  }
+  const payload = JSON.parse(body) as { session?: AuthSession }
+  if (!payload.session?.access_token || !payload.session.user?.id) throw new BackendError('Admin session सत्यापित नहीं हो सका।')
+  return payload.session
+}
