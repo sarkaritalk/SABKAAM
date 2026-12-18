@@ -3,6 +3,65 @@ import { cloneElement, isValidElement, type ReactNode } from 'react'
 export type Language = 'hi' | 'en' | 'hinglish'
 
 const copy: Record<string, [string, string]> = {
+  "घर और रहने की जगह": ["Homes & Living", "घर और रहने की जगह"],
+  "दुकान और कमर्शियल जगह": ["Shops & Commercial Spaces", "दुकान और कमर्शियल जगह"],
+  "ठेला, फूड कार्ट और छोटा बिजनेस": ["Carts, Food & Small Business", "ठेला, फूड कार्ट और छोटा बिजनेस"],
+  "फर्नीचर और घर का सामान": ["Furniture & Household", "फर्नीचर और घर का सामान"],
+  "इलेक्ट्रॉनिक्स और घरेलू मशीनें": ["Electronics & Appliances", "इलेक्ट्रॉनिक्स और घरेलू मशीनें"],
+  "वाहन और ट्रांसपोर्ट": ["Vehicles & Transport", "वाहन और ट्रांसपोर्ट"],
+  "दुकान और बिजनेस का सामान": ["Business Equipment", "दुकान और बिजनेस का सामान"],
+  "मशीन, औजार और निर्माण": ["Machinery, Tools & Construction", "मशीन, औजार और निर्माण"],
+  "इवेंट, पार्टी और समारोह": ["Events & Celebrations", "इवेंट, पार्टी और समारोह"],
+  "अन्य उपयोगी सामान": ["Other Useful Items", "अन्य उपयोगी सामान"],
+  "Room": ["कमरा", "Room"],
+  "Flat / Apartment": ["फ्लैट / अपार्टमेंट", "Flat / Apartment"],
+  "PG / Hostel": ["पीजी / हॉस्टल", "PG / Hostel"],
+  "Independent House": ["स्वतंत्र मकान", "Independent House"],
+  "Villa / Farmhouse": ["विला / फार्महाउस", "Villa / Farmhouse"],
+  "Roommate / Shared Room": ["रूममेट / साझा कमरा", "Roommate / Shared Room"],
+  "Plot / Land": ["प्लॉट / जमीन", "Plot / Land"],
+  "Retail Shop": ["रिटेल दुकान", "Retail Shop"],
+  "Office / Workspace": ["ऑफिस / कार्यस्थल", "Office / Workspace"],
+  "Godown / Warehouse": ["गोदाम / वेयरहाउस", "Godown / Warehouse"],
+  "Showroom": ["शोरूम", "Showroom"],
+  "Clinic / Commercial Space": ["क्लिनिक / कमर्शियल जगह", "Clinic / Commercial Space"],
+  "Commercial Plot": ["कमर्शियल प्लॉट", "Commercial Plot"],
+  "Co-working Space": ["को-वर्किंग स्पेस", "Co-working Space"],
+  "Thela / Handcart": ["ठेला / हाथगाड़ी", "Thela / Handcart"],
+  "Golgappa / Pani Puri Cart": ["गोलगप्पा / पानीपुरी ठेला", "Golgappa / Pani Puri Cart"],
+  "Food Cart / Fast Food Stall": ["फूड कार्ट / फास्ट फूड स्टॉल", "Food Cart / Fast Food Stall"],
+  "Tea / Coffee Cart": ["चाय / कॉफी कार्ट", "Tea / Coffee Cart"],
+  "Juice / Sugarcane Cart": ["जूस / गन्ना कार्ट", "Juice / Sugarcane Cart"],
+  "Ice Cream Cart": ["आइसक्रीम कार्ट", "Ice Cream Cart"],
+  "Food Truck": ["फूड ट्रक", "Food Truck"],
+  "Ready-made Business Setup": ["तैयार बिजनेस सेटअप", "Ready-made Business Setup"],
+  "Kiosk / Stall": ["कियोस्क / स्टॉल", "Kiosk / Stall"],
+  "Bed / Mattress": ["बेड / गद्दा", "Bed / Mattress"],
+  "Sofa / Chair / Table": ["सोफा / कुर्सी / टेबल", "Sofa / Chair / Table"],
+  "Almirah / Storage": ["अलमारी / स्टोरेज", "Almirah / Storage"],
+  "Dining Set": ["डाइनिंग सेट", "Dining Set"],
+  "Kitchen Items": ["रसोई का सामान", "Kitchen Items"],
+  "Curtains / Home Decor": ["पर्दे / घर की सजावट", "Curtains / Home Decor"],
+  "Complete Household Lot": ["पूरा घरेलू सामान", "Complete Household Lot"],
+  "AC / Cooler / Fan": ["एसी / कूलर / पंखा", "AC / Cooler / Fan"],
+  "Fridge / Freezer": ["फ्रिज / फ्रीजर", "Fridge / Freezer"],
+  "Washing Machine": ["वॉशिंग मशीन", "Washing Machine"],
+  "TV / Speaker": ["टीवी / स्पीकर", "TV / Speaker"],
+  "Laptop / Computer": ["लैपटॉप / कंप्यूटर", "Laptop / Computer"],
+  "Printer / Scanner": ["प्रिंटर / स्कैनर", "Printer / Scanner"],
+  "Camera / Projector": ["कैमरा / प्रोजेक्टर", "Camera / Projector"],
+  "Kitchen Appliances": ["रसोई उपकरण", "Kitchen Appliances"],
+  "Inverter / Generator": ["इन्वर्टर / जनरेटर", "Inverter / Generator"],
+  "Bike / Scooter": ["बाइक / स्कूटर", "Bike / Scooter"],
+  "Cycle / E-bike": ["साइकिल / ई-बाइक", "Cycle / E-bike"],
+  "Car": ["कार", "Car"],
+  "Auto / E-rickshaw": ["ऑटो / ई-रिक्शा", "Auto / E-rickshaw"],
+  "Pickup / Loader": ["पिकअप / लोडर", "Pickup / Loader"],
+  "Van / Truck": ["वैन / ट्रक", "Van / Truck"],
+  "Tractor / Farm Vehicle": ["ट्रैक्टर / कृषि वाहन", "Tractor / Farm Vehicle"],
+  "Commercial Vehicle": ["कमर्शियल वाहन", "Commercial Vehicle"],
+  "Vehicle Parts": ["वाहन के पुर्जे", "Vehicle Parts"],
+
   "अपनी जरूरत की कैटेगरी चुनें": ["Choose a category for your needs","Apni zaroorat ki category chunein"],
   "किसी एक कैटेगरी पर क्लिक करें या नीचे खोजें।": ["Select a category or search below.","Kisi category ko chunein ya neeche search karein."],
   "क्या ढूँढ रहे हैं?": ["What are you looking for?","Kya dhoondh rahe hain?"],
@@ -515,8 +574,11 @@ const copy: Record<string, [string, string]> = {
 }
 
 export function translateText(value: string, language: Language): string {
-  if (language === 'hi') return value
   const trimmed = value.trim()
+  if (language === 'hi') {
+    const hindiSource = Object.entries(copy).find(([, translations]) => translations[0] === trimmed)?.[0]
+    return hindiSource ? value.replace(trimmed, hindiSource) : value
+  }
   const column = language === 'en' ? 0 : 1
   const exact = copy[trimmed]?.[column]
   if (exact) return value.replace(trimmed, exact)
