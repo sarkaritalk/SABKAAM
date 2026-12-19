@@ -519,6 +519,23 @@ const copy: Record<string, [string, string]> = {
   'शिकायत भेज दी गई।': ['Report submitted.', 'Complaint bhej di gayi.'],
   'जितनी जानकारी सुरक्षित रूप से साझा कर सकते हैं, लिखें...': ['Enter as much information as you can safely share...', 'Jitni jaankari surakshit roop se share kar sakte hain, likhein...'],
 
+
+  'भाषा': ['Language', 'Bhasha'],
+  'भाषा चुनें': ['Choose language', 'Bhasha chunein'],
+  'ऐप सेटिंग': ['App settings', 'App settings'],
+  'सेटिंग और आपकी पसंद': ['Settings & your preferences', 'Settings aur aapki pasand'],
+  'यहाँ आप RentSaathi की ऐप संबंधी पसंद बदल सकते हैं।': ['Change your RentSaathi app preferences here.', 'Yahan aap RentSaathi ki app preferences badal sakte hain.'],
+  'आपका रोल': ['Your role', 'Aapka role'],
+  'मालिक / विक्रेता': ['Owner / Seller', 'Maalik / Vikreta'],
+  'रोल बदलें': ['Switch role', 'Role badlein'],
+  'लॉगिन / अकाउंट': ['Login / Account', 'Login / Account'],
+  'अभी लॉगिन नहीं है': ['Not logged in', 'Abhi login nahi hai'],
+  'अकाउंट खोलें': ['Open account', 'Account kholein'],
+  'लॉगिन करें': ['Log in', 'Login karein'],
+  'मुख्य मोबाइल नेविगेशन': ['Main mobile navigation', 'Main mobile navigation'],
+  'पसंदीदा': ['Favorites', 'Pasandida'],
+  'सेटिंग': ['Settings', 'Settings'],
+
 }
 
 export function translateText(value: string, language: Language): string {
