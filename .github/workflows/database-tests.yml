@@ -33,8 +33,12 @@ jobs:
       - name: Run database authorization tests
         run: supabase test db
 
-      - name: Lint local database
-        run: supabase db lint --fail-on error
+      # Supabase's bundled extensions schema currently reports a missing
+      # grant_pg_net_api_access helper in the local Postgres image. Lint the
+      # application-owned public schema so upstream extension noise does not
+      # mask real RentSaathi/SABKAAM schema errors.
+      - name: Lint application database schema
+        run: supabase db lint --schema public --fail-on error
 
       - name: Stop local Supabase
         if: always()
