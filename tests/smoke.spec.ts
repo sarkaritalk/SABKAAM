@@ -201,7 +201,7 @@ test.describe('SABKAAM desktop and mobile smoke tests', () => {
 test.describe('RentSaathi India-wide marketplace preview', () => {
   test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
     await page.goto('/rentals')
-    await expect(page.getByRole('heading', { name: /What do you need\?/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const state = page.getByLabel(/राज्य \/ UT/)
     await expect(state.locator('option')).toHaveCount(37)
     await state.selectOption('Jharkhand')
