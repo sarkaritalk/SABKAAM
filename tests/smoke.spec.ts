@@ -200,13 +200,13 @@ test.describe('SABKAAM desktop and mobile smoke tests', () => {
 
 test.describe('RentSaathi India-wide marketplace preview', () => {
   test.beforeEach(async ({ page }) => {
+    // Start each marketplace smoke test as an already-onboarded customer.
+    // This isolates the feature checks from the first-visit role picker.
+    await page.addInitScript(() => {
+      localStorage.setItem('rentsaathi-role', 'customer')
+      localStorage.setItem('rentsaathi-intro-seen', 'yes')
+    })
     await page.goto('/rentals')
-    // A first-time visitor must choose a customer/seller role before the
-    // marketplace controls become interactive. Keep the smoke tests isolated
-    // from persisted browser state by explicitly completing this onboarding.
-    const customerChoice = page.getByRole('button', { name: /मुझे सामान \/ जगह चाहिए/ })
-    await expect(customerChoice).toBeVisible()
-    await customerChoice.click()
   })
 
   test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
