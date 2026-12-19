@@ -199,8 +199,17 @@ test.describe('SABKAAM desktop and mobile smoke tests', () => {
 
 
 test.describe('RentSaathi India-wide marketplace preview', () => {
-  test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto('/rentals')
+    // A first-time visitor must choose a customer/seller role before the
+    // marketplace controls become interactive. Keep the smoke tests isolated
+    // from persisted browser state by explicitly completing this onboarding.
+    const customerChoice = page.getByRole('button', { name: /मुझे सामान \/ जगह चाहिए/ })
+    await expect(customerChoice).toBeVisible()
+    await customerChoice.click()
+  })
+
+  test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const state = page.getByLabel(/राज्य \/ UT/)
     await expect(state.locator('option')).toHaveCount(37)
@@ -211,7 +220,6 @@ test.describe('RentSaathi India-wide marketplace preview', () => {
   })
 
   test('rental search filters sample listings by district, category and budget', async ({ page }) => {
-    await page.goto('/rentals')
     await page.getByLabel(/राज्य \/ UT/).selectOption('Jharkhand')
     await page.getByLabel('जिला').selectOption('Dhanbad')
     await page.getByLabel('सामान \/ प्रकार').selectOption('Room')
@@ -223,7 +231,6 @@ test.describe('RentSaathi India-wide marketplace preview', () => {
 
   test('rental preview fits a mobile viewport and account dashboard opens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/rentals')
     await page.getByRole('button', { name: /अकाउंट/ }).click()
     await expect(page.getByRole('heading', { name: /मेरी लिस्टिंग और पसंदीदा सामान/ })).toBeVisible()
     const width = await page.evaluate(() => document.documentElement.scrollWidth)
