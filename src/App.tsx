@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './job-apply.css'
+import RentalMarketplace from './RentalMarketplace'
 import CandidateArea from './CandidateArea'
 import SafetyCenter from './safety-center'
 import EmployerDashboard from './EmployerDashboard'
@@ -209,6 +210,8 @@ function App() {
   }, [searchSubmitted, jobsLoading, jobsError, visibleJobs.length])
 
   function changeLanguage(next: Language) { setLanguage(next); localStorage.setItem('sabkaam-language', next) }
+
+  if (window.location.pathname.replace(/\/$/, '').endsWith('/rentals')) return <RentalMarketplace />
 
   if (showBrandIntro) return <Localized language={language}><div className="brand-intro-screen" role="status" aria-label="SABKAAM खुल रहा है">
     <div className="brand-intro-glow brand-intro-glow-one" /><div className="brand-intro-glow brand-intro-glow-two" />

@@ -196,3 +196,44 @@ test.describe('SABKAAM desktop and mobile smoke tests', () => {
   })
 
 })
+
+
+test.describe('RentSaathi India-wide marketplace preview', () => {
+  test.beforeEach(async ({ page }) => {
+    // Start each marketplace smoke test as an already-onboarded customer.
+    // This isolates the feature checks from the first-visit role picker.
+    await page.addInitScript(() => {
+      localStorage.setItem('rentsaathi-role', 'customer')
+      localStorage.setItem('rentsaathi-intro-seen', 'yes')
+    })
+    await page.goto('/rentals')
+  })
+
+  test('rental marketplace opens directly and exposes all 36 States/UTs', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const state = page.getByLabel(/राज्य \/ UT/)
+    await expect(state.locator('option')).toHaveCount(37)
+    await state.selectOption('Jharkhand')
+    const district = page.getByLabel('जिला')
+    await expect(district.locator('option')).toHaveCount(25)
+    await expect(district.locator('option', { hasText: 'Dhanbad' })).toHaveCount(1)
+  })
+
+  test('rental search filters sample listings by district, category and budget', async ({ page }) => {
+    await page.getByLabel(/राज्य \/ UT/).selectOption('Jharkhand')
+    await page.getByLabel('जिला').selectOption('Dhanbad')
+    await page.getByLabel('सामान \/ प्रकार').selectOption('Room')
+    await expect(page.getByText('Bright private room near City Centre')).toBeVisible()
+    await page.getByLabel(/अधिकतम बजट/).selectOption('5000')
+    await expect(page.getByText('Bright private room near City Centre')).toHaveCount(0)
+    await expect(page.getByText(/इस फिल्टर में अभी कोई नमूना लिस्टिंग नहीं है/)).toBeVisible()
+  })
+
+  test('rental preview fits a mobile viewport and account dashboard opens', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.getByRole('button', { name: /अकाउंट/ }).click()
+    await expect(page.getByRole('heading', { name: /मेरी लिस्टिंग और पसंदीदा सामान/ })).toBeVisible()
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(width).toBeLessThanOrEqual(390)
+  })
+})

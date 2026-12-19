@@ -1,5 +1,5 @@
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-const publishableKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY
 
 export const backendConfigured = Boolean(supabaseUrl && publishableKey)
 
@@ -11,7 +11,7 @@ export class BackendError extends Error {
 }
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
   accessToken?: string
   prefer?: string
@@ -254,7 +254,7 @@ export async function getMyApplications(accessToken: string) {
 
 export async function getMyProfile(accessToken: string, userId: string) {
   const rows = await request<Array<{ id: string; role: 'candidate' | 'employer' | 'moderator' | 'admin'; full_name: string | null; phone: string | null; skills: string | null; preferred_work_type: string | null; district: string | null; state_lgd_code: number | null; district_lgd_code: number | null; preferred_language: string }>>(
-    `/rest/v1/profiles?select=id,role,full_name,phone,skills,preferred_work_type,district,state_lgd_code,district_lgd_code,preferred_language&id=eq.${encodeURIComponent(userId)}&limit=1`,
+    `/rest/v1/rentsaathi_profiles?select=id,role,full_name,phone,skills,preferred_work_type,district,state_lgd_code,district_lgd_code,preferred_language&id=eq.${encodeURIComponent(userId)}&limit=1`,
     { accessToken },
   )
   return rows[0] ?? null
@@ -264,7 +264,7 @@ export async function updateMyProfile(accessToken: string, userId: string, paylo
   full_name: string; phone: string; district: string; state_code: string | null
   state_lgd_code: number; district_lgd_code: number; preferred_language: string; skills: string; preferred_work_type: string
 }) {
-  const rows = await request<Array<{ id: string }>>('/rest/v1/profiles?on_conflict=id', {
+  const rows = await request<Array<{ id: string }>>('/rest/v1/rentsaathi_profiles?on_conflict=id', {
     method: 'POST',
     accessToken,
     prefer: 'resolution=merge-duplicates,return=representation',
@@ -352,4 +352,85 @@ export async function getMyNotifications(accessToken: string) {
     '/rest/v1/notifications?select=id,title,body,kind,read_at,created_at&order=created_at.desc',
     { accessToken },
   )
+}
+
+
+export type RentSaathiSettings = {
+  images: Record<string, string>
+  heroTitle: string
+  heroSubtitle: string
+  heroDescription: string
+  heroKicker: string
+  primaryColor: string
+  accentColor: string
+  heroOverlay: number
+}
+
+export async function getRentSaathiSettings(): Promise<RentSaathiSettings> {
+  const rows = await request<Array<{ settings: RentSaathiSettings }>>(
+    '/rest/v1/rentsaathi_site_settings?select=settings&id=eq.homepage&limit=1',
+  )
+  return rows[0]?.settings ?? { images: {}, heroTitle: 'What do you need?', heroSubtitle: 'Find it. Buy it. Rent it.', heroDescription: 'Find what you need. Sell what you no longer need. Discover homes, vehicles, furniture, shops, equipment and more—all in one place.', heroKicker: 'RENTSAATHI · INDIA-WIDE MARKETPLACE', primaryColor: '#174638', accentColor: '#e9c879', heroOverlay: 72 }
+}
+
+export async function saveRentSaathiSettings(accessToken: string, settings: RentSaathiSettings, userId: string) {
+  const rows = await request<Array<{ id: string }>>('/rest/v1/rentsaathi_site_settings?on_conflict=id', {
+    method: 'POST', accessToken,
+    prefer: 'resolution=merge-duplicates,return=representation',
+    body: { id: 'homepage', settings, updated_by: userId, updated_at: new Date().toISOString() },
+  })
+  if (!rows?.some(row => row.id === 'homepage')) throw new BackendError('RentSaathi सेटिंग सेव होने की पुष्टि नहीं मिली।')
+  return rows[0]
+}
+
+export async function uploadRentSaathiMedia(accessToken: string, file: File, slot: string): Promise<string> {
+  if (!supabaseUrl || !publishableKey) throw new BackendError('Supabase backend configured नहीं है।')
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '').slice(-70) || 'image'
+  const path = `${slot}/${crypto.randomUUID()}-${safeName}`
+  const response = await fetch(`${supabaseUrl}/storage/v1/object/rentsaathi-media/${path.split('/').map(encodeURIComponent).join('/')}`, {
+    method: 'POST',
+    headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': file.type, 'x-upsert': 'false' },
+    body: file,
+  })
+  if (!response.ok) {
+    const body = await response.text()
+    throw new BackendError(body || `Media upload failed (${response.status})`, response.status)
+  }
+  return `${supabaseUrl}/storage/v1/object/public/rentsaathi-media/${path.split('/').map(encodeURIComponent).join('/')}`
+}
+
+
+export async function requestPasswordReset(email: string) {
+  const redirectTo = window.location.origin + window.location.pathname
+  await request<unknown>(`/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+    method: 'POST',
+    body: { email },
+  })
+}
+
+export async function updatePasswordWithRecoveryToken(accessToken: string, password: string) {
+  await request<{ id: string }>('/auth/v1/user', {
+    method: 'PUT',
+    accessToken,
+    body: { password },
+  })
+}
+
+
+export async function authenticateRentSaathiAdmin(adminId: string, adminKey: string): Promise<AuthSession> {
+  if (!supabaseUrl || !publishableKey) throw new BackendError('Supabase backend configured नहीं है।')
+  const response = await fetch(`${supabaseUrl}/functions/v1/rentsaathi-admin-login`, {
+    method: 'POST',
+    headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ adminId: adminId.trim(), adminKey }),
+  })
+  const body = await response.text()
+  if (!response.ok) {
+    let message = 'Admin ID या Access Key सही नहीं है।'
+    try { const payload = JSON.parse(body) as { error?: string }; message = payload.error || message } catch { /* generic error */ }
+    throw new BackendError(message, response.status)
+  }
+  const payload = JSON.parse(body) as { session?: AuthSession }
+  if (!payload.session?.access_token || !payload.session.user?.id) throw new BackendError('Admin session सत्यापित नहीं हो सका।')
+  return payload.session
 }
